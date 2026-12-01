@@ -1,0 +1,623 @@
+Dota Lab Duel Arena — v7.07b1 source and model scope
+
+Map: https://maps.d1map.net/dota/7.07/DotA_Allstars_7.07b1.w3x
+Map SHA256: bc8d9cbf642fdf1a942f03988657cf263faa92b690467dd58fd4aad858910e40
+
+Hero base movement speed: UnitBalance.slk spd.
+Hero basic-attack range: UnitWeapons.slk rangeN1.
+All112 IDs map through the existing exact-map HERO_STATS.unitId registry.
+These are unmodified base-form world-unit values. Arena distance scaling is a
+presentation choice. Item/ability movement-speed and cast-range bonuses are not
+included automatically; hero transformation/attack form changes are excluded.
+
+Skills use AbilityData.slk CostN/CoolN/RngN and levels/reqLevel/levelSkip.
+Regular rank gates are1/3/5/7; selected ultimate rank gates are6/12/18.
+Hero ownership is checked against UnitAbilities.heroAbilList.
+Names/tooltip references are from the map's object strings, not Dota2 data.
+Script values were cross-checked against constant-folded war3map.j:
+
+Sven A190 Storm Bolt: EZM uses75*rank+20 magical damage and1+.25*rank
+stun; mana110/120/130/140, cooldown18/16/14/12, cast range600.
+No projectile travel time, splash, Scepter-following or talents are simulated.
+
+Lina A01F Dragon Slave: U4H uses80*rank+5 magical damage; mana100/110/120/130,
+cooldown11/10/9/8, cast range800. Line projectile is a targeted arena impact.
+Lina A027 Light Strike Array: V9K uses60+50*rank damage and1+.3*rank stun;
+mana100/115/130/145, cooldown13/11/9/7, cast range700. WFH schedules the
+map impact after.5s. Arena uses immediate targeted impact; ground-aim area is
+not simulated.
+Lina A01P Laguna Blade: HOI uses300+200*rank; VDK deals magical damage and
+applies the Fiery Soul supercharge. Arena includes the base damage only,
+excludes the supercharge and the.25s delayed impact, and has no passive Fiery
+Soul stacks, talents, or Scepter replacement abilities.
+
+Lion A0X5 Impale: IUN uses40+65*rank magical damage and1+.3*rank stun;
+mana90/110/130/150, cooldown11, cast range650. Its line projectile can travel
+725 in the map; the arena checks the650 targeting range and applies a direct
+impact. Launch/landing timings and secondary hits are excluded.
+Lion A095 Finger of Death: IUI uses475+125*rank damage before saved kill-stack
+bonus; mana200/400/600, cooldown140/90/40, range900. The fresh arena duel starts
+with zero stored kills and excludes kill-stack accumulation, Scepter upgrades
+and the map's.25s delayed impact.
+
+Crystal Maiden A1E9 Crystal Nova: V7H uses90+40*rank, with explicit260 override
+at rank4. Slow fields DataG(N)=flat attack-speed slow and DataH(N)=movement
+slow percent20/30/40/50. Duration4.5s; mana115/135/155/175,
+cooldown11/10/9/8, range700. Area aiming, ground vision and talents excluded.
+
+Zeus A020 Arc Lightning: RNM uses60+30*rank; mana80/90/100/110,
+cooldown1.6, range800. Single enemy duel excludes further chain bounces.
+Zeus A2WQ Lightning Bolt: RFM uses60+80*rank magical damage with.35s stun;
+mana120/125/130/135, cooldown9/8/7/6, range700/750/800/850.
+Ground targeting, True Sight, secondary units, Static Field and talents excluded.
+
+The listed skill subset intentionally omits passive and other unimplemented
+abilities. Heroes without a profile still use base loadout attacks but have
+no invented skills. No numerical claim of Warcraft-III-exact duel outcomes
+is made: the arena excludes cast points/backswing, precise projectile timing,
+Warcraft pathing/turn rates, vision, terrain, talents, transformations,
+Scepter upgrades and unimplemented abilities/effects.
+
+Extracted hero movement/range rows:
+{
+  "vengeful-spirit": {
+    "moveSpeed": 295,
+    "attackRange": 400,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Hvwd"
+  },
+  "zeus": {
+    "moveSpeed": 290,
+    "attackRange": 380,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Hmbr"
+  },
+  "enchantress": {
+    "moveSpeed": 320,
+    "attackRange": 575,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Emoo"
+  },
+  "morphling": {
+    "moveSpeed": 285,
+    "attackRange": 350,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 O00P"
+  },
+  "crystal-maiden": {
+    "moveSpeed": 280,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Hjai"
+  },
+  "sven": {
+    "moveSpeed": 325,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H001"
+  },
+  "naga-siren": {
+    "moveSpeed": 330,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 HC49"
+  },
+  "earthshaker": {
+    "moveSpeed": 315,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Otch"
+  },
+  "riki": {
+    "moveSpeed": 320,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 HC92"
+  },
+  "lone-druid": {
+    "moveSpeed": 325,
+    "attackRange": 550,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N01O"
+  },
+  "lina": {
+    "moveSpeed": 290,
+    "attackRange": 670,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H004"
+  },
+  "juggernaut": {
+    "moveSpeed": 300,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Nbbc"
+  },
+  "silencer": {
+    "moveSpeed": 290,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N01A"
+  },
+  "treant": {
+    "moveSpeed": 285,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Hamg"
+  },
+  "elder-titan": {
+    "moveSpeed": 310,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 O015"
+  },
+  "keeper-of-the-light": {
+    "moveSpeed": 330,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Hblm"
+  },
+  "ursa": {
+    "moveSpeed": 310,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Huth"
+  },
+  "ogre-magi": {
+    "moveSpeed": 290,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Hmkg"
+  },
+  "tinker": {
+    "moveSpeed": 290,
+    "attackRange": 500,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Ntin"
+  },
+  "natures-prophet": {
+    "moveSpeed": 295,
+    "attackRange": 650,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Emns"
+  },
+  "phantom-lancer": {
+    "moveSpeed": 285,
+    "attackRange": 225,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Ogrh"
+  },
+  "tiny": {
+    "moveSpeed": 285,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Ucrl"
+  },
+  "techies": {
+    "moveSpeed": 300,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00K"
+  },
+  "chen": {
+    "moveSpeed": 310,
+    "attackRange": 650,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00A"
+  },
+  "luna": {
+    "moveSpeed": 325,
+    "attackRange": 330,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E005"
+  },
+  "sniper": {
+    "moveSpeed": 290,
+    "attackRange": 550,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Usyl"
+  },
+  "troll": {
+    "moveSpeed": 290,
+    "attackRange": 500,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N016"
+  },
+  "shadow-shaman": {
+    "moveSpeed": 285,
+    "attackRange": 400,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Orkn"
+  },
+  "io": {
+    "moveSpeed": 320,
+    "attackRange": 500,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 O01F"
+  },
+  "brewmaster": {
+    "moveSpeed": 310,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Npbm"
+  },
+  "centaur": {
+    "moveSpeed": 300,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H000"
+  },
+  "bounty-hunter": {
+    "moveSpeed": 320,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Naka"
+  },
+  "dragon-knight": {
+    "moveSpeed": 295,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Hlgr"
+  },
+  "anti-mage": {
+    "moveSpeed": 310,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Edem"
+  },
+  "drow": {
+    "moveSpeed": 310,
+    "attackRange": 625,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Nbrn"
+  },
+  "omniknight": {
+    "moveSpeed": 315,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Harf"
+  },
+  "beastmaster": {
+    "moveSpeed": 305,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00D"
+  },
+  "jakiro": {
+    "moveSpeed": 290,
+    "attackRange": 400,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E00P"
+  },
+  "alchemist": {
+    "moveSpeed": 305,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N01I"
+  },
+  "mirana": {
+    "moveSpeed": 290,
+    "attackRange": 630,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N01V"
+  },
+  "storm-spirit": {
+    "moveSpeed": 285,
+    "attackRange": 480,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00S"
+  },
+  "huskar": {
+    "moveSpeed": 295,
+    "attackRange": 400,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00Q"
+  },
+  "templar-assassin": {
+    "moveSpeed": 310,
+    "attackRange": 160,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E01Y"
+  },
+  "puck": {
+    "moveSpeed": 290,
+    "attackRange": 550,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N00B"
+  },
+  "clockwerk": {
+    "moveSpeed": 310,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00T"
+  },
+  "kunkka": {
+    "moveSpeed": 315,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H06S"
+  },
+  "windrunner": {
+    "moveSpeed": 290,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N0EG"
+  },
+  "gyrocopter": {
+    "moveSpeed": 315,
+    "attackRange": 365,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E02N"
+  },
+  "disruptor": {
+    "moveSpeed": 295,
+    "attackRange": 625,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E02J"
+  },
+  "tusk": {
+    "moveSpeed": 315,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E02I"
+  },
+  "phoenix": {
+    "moveSpeed": 280,
+    "attackRange": 525,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E02F"
+  },
+  "bristleback": {
+    "moveSpeed": 290,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H008"
+  },
+  "rubick": {
+    "moveSpeed": 290,
+    "attackRange": 550,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E02X"
+  },
+  "ember-spirit": {
+    "moveSpeed": 305,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N0M0"
+  },
+  "legion-commander": {
+    "moveSpeed": 330,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E02K"
+  },
+  "skywrath-mage": {
+    "moveSpeed": 325,
+    "attackRange": 625,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H0DO"
+  },
+  "timbersaw": {
+    "moveSpeed": 290,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E032"
+  },
+  "earth-spirit": {
+    "moveSpeed": 290,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N0MU"
+  },
+  "oracle": {
+    "moveSpeed": 295,
+    "attackRange": 620,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N0MD"
+  },
+  "phantom-assassin": {
+    "moveSpeed": 305,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Ewar"
+  },
+  "medusa": {
+    "moveSpeed": 275,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00V"
+  },
+  "night-stalker": {
+    "moveSpeed": 295,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Udre"
+  },
+  "wraith-king": {
+    "moveSpeed": 315,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 NC00"
+  },
+  "doom": {
+    "moveSpeed": 285,
+    "attackRange": 200,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 UC42"
+  },
+  "nyx": {
+    "moveSpeed": 310,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 U000"
+  },
+  "slardar": {
+    "moveSpeed": 300,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 UC91"
+  },
+  "queen-of-pain": {
+    "moveSpeed": 290,
+    "attackRange": 550,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 UC01"
+  },
+  "clinkz": {
+    "moveSpeed": 290,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E004"
+  },
+  "faceless-void": {
+    "moveSpeed": 300,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 EC45"
+  },
+  "viper": {
+    "moveSpeed": 275,
+    "attackRange": 575,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 EC77"
+  },
+  "razor": {
+    "moveSpeed": 290,
+    "attackRange": 475,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E002"
+  },
+  "lifestealer": {
+    "moveSpeed": 320,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 U00C"
+  },
+  "pugna": {
+    "moveSpeed": 330,
+    "attackRange": 630,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00H"
+  },
+  "tidehunter": {
+    "moveSpeed": 300,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Ofar"
+  },
+  "bane": {
+    "moveSpeed": 305,
+    "attackRange": 400,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Oshd"
+  },
+  "necrophos": {
+    "moveSpeed": 280,
+    "attackRange": 500,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 U00E"
+  },
+  "pudge": {
+    "moveSpeed": 280,
+    "attackRange": 175,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 U00F"
+  },
+  "spirit-breaker": {
+    "moveSpeed": 280,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 O00J"
+  },
+  "weaver": {
+    "moveSpeed": 275,
+    "attackRange": 425,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Ubal"
+  },
+  "shadow-fiend": {
+    "moveSpeed": 305,
+    "attackRange": 525,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Nfir"
+  },
+  "sand-king": {
+    "moveSpeed": 290,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 U00K"
+  },
+  "axe": {
+    "moveSpeed": 310,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Opgh"
+  },
+  "bloodseeker": {
+    "moveSpeed": 300,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Hvsh"
+  },
+  "abaddon": {
+    "moveSpeed": 325,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Udea"
+  },
+  "spectre": {
+    "moveSpeed": 290,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E01B"
+  },
+  "witch-doctor": {
+    "moveSpeed": 300,
+    "attackRange": 550,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E01A"
+  },
+  "outworld-destroyer": {
+    "moveSpeed": 315,
+    "attackRange": 450,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 U00P"
+  },
+  "warlock": {
+    "moveSpeed": 290,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E01C"
+  },
+  "meepo": {
+    "moveSpeed": 330,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00I"
+  },
+  "dazzle": {
+    "moveSpeed": 305,
+    "attackRange": 550,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N01W"
+  },
+  "underlord": {
+    "moveSpeed": 290,
+    "attackRange": 200,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N00R"
+  },
+  "undying": {
+    "moveSpeed": 300,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00R"
+  },
+  "dark-seer": {
+    "moveSpeed": 295,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00N"
+  },
+  "invoker": {
+    "moveSpeed": 280,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H00U"
+  },
+  "enigma": {
+    "moveSpeed": 290,
+    "attackRange": 500,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Uktl"
+  },
+  "batrider": {
+    "moveSpeed": 300,
+    "attackRange": 400,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 O016"
+  },
+  "ancient-apparition": {
+    "moveSpeed": 285,
+    "attackRange": 675,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N0HP"
+  },
+  "slark": {
+    "moveSpeed": 300,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 H071"
+  },
+  "terrorblade": {
+    "moveSpeed": 315,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Eevi"
+  },
+  "leshrac": {
+    "moveSpeed": 325,
+    "attackRange": 575,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Ekee"
+  },
+  "shadow-demon": {
+    "moveSpeed": 290,
+    "attackRange": 500,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 E02H"
+  },
+  "lich": {
+    "moveSpeed": 295,
+    "attackRange": 550,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 Ulic"
+  },
+  "death-prophet": {
+    "moveSpeed": 320,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 UC76"
+  },
+  "lion": {
+    "moveSpeed": 290,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 UC18"
+  },
+  "venomancer": {
+    "moveSpeed": 280,
+    "attackRange": 450,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 EC57"
+  },
+  "magnus": {
+    "moveSpeed": 305,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 UC11"
+  },
+  "visage": {
+    "moveSpeed": 285,
+    "attackRange": 600,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 UC60"
+  },
+  "chaos-knight": {
+    "moveSpeed": 325,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 U00A"
+  },
+  "winter-wyvern": {
+    "moveSpeed": 285,
+    "attackRange": 425,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N0M7"
+  },
+  "arc-warden": {
+    "moveSpeed": 285,
+    "attackRange": 625,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 N0MK"
+  },
+  "lycan": {
+    "moveSpeed": 315,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 U008"
+  },
+  "broodmother": {
+    "moveSpeed": 285,
+    "attackRange": 150,
+    "source": "v7.07b1 UnitBalance.spd / UnitWeapons.rangeN1 \u00b7 U006"
+  }
+}

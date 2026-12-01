@@ -2,7 +2,7 @@ import {HERO_ATTRIBUTES,primaryAttribute,heroAttributeBadge,filterHeroes,heroAtt
 import {HEROES,ITEMS,MAP_VERSION} from './catalog.mjs?v=primary-attributes-20261201';
 import {escapeHTML as esc,heroImage,itemImage} from './common.mjs';
 import {mountDraft} from './draft.mjs?v=primary-attributes-20261201';
-import {mountDuel} from './duel.mjs?v=primary-attributes-20261201';
+import {mountDuel} from './duel.mjs?v=duel-arena-20261201';
 import {mountTactics} from './tactics.mjs?v=primary-attributes-20261201';
 import {isProject as validProject,packProject,unpackProject,MAX_PROJECT_BYTES} from './projects.mjs';
 
@@ -27,6 +27,7 @@ function saveProject(payload){if(active==='home'&&!Object.hasOwn(TYPES,payload?.
 function selectTool(type){
  if(!PAGES[type])return;
  if(active==='tactics'&&type!=='tactics')mounted.tactics?.pause?.();
+ if(active==='duel'&&type!=='duel')mounted.duel?.pause?.();
  active=type;
  try{localStorage.setItem(LAST_TAB,type);}catch{}
  for(const id of Object.keys(PAGES))document.getElementById(id+'-view').hidden=id!==type;
