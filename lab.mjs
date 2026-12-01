@@ -1,8 +1,9 @@
-import {HEROES,ITEMS,MAP_VERSION} from './catalog.mjs';
+import {HERO_ATTRIBUTES,primaryAttribute,heroAttributeBadge,filterHeroes,heroAttributeCounts} from './hero-attributes.mjs?v=primary-attributes-20261201';
+import {HEROES,ITEMS,MAP_VERSION} from './catalog.mjs?v=primary-attributes-20261201';
 import {escapeHTML as esc,heroImage,itemImage} from './common.mjs';
-import {mountDraft} from './draft.mjs';
-import {mountDuel} from './duel.mjs';
-import {mountTactics} from './tactics.mjs';
+import {mountDraft} from './draft.mjs?v=primary-attributes-20261201';
+import {mountDuel} from './duel.mjs?v=primary-attributes-20261201';
+import {mountTactics} from './tactics.mjs?v=primary-attributes-20261201';
 import {isProject as validProject,packProject,unpackProject,MAX_PROJECT_BYTES} from './projects.mjs';
 
 const $=s=>document.querySelector(s);
@@ -13,7 +14,7 @@ const STORE='dota-lab-projects-v2';
 const LAST_TAB='dota-lab-last-tab-v1';
 function lastTab(){try{const tab=localStorage.getItem(LAST_TAB);return Object.hasOwn(PAGES,tab)?tab:'home';}catch{return 'home';}}
 const titles=Object.fromEntries(Object.entries(TYPES).map(([k,v])=>[k,v.title]));
-let active='home',timer,pickerResolve=null,pickerKind='hero',pickerExclude=new Set(),pickerCategory='All';
+let active='home',timer,pickerResolve=null,pickerKind='hero',pickerExclude=new Set(),pickerCategory='All',pickerAttribute='all';
 const mounted={};
 function toast(msg){$('#toast').textContent=String(msg);$('#toast').classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('visible'),3400);}
 function showDialog(id){const d=$(id);if(!d.open)d.showModal();}
@@ -41,20 +42,38 @@ function openProject(p){if(!validProject(p)){toast('This project is not supporte
 async function copyText(value){try{await navigator.clipboard.writeText(value);return true;}catch{const el=document.createElement('textarea');el.value=value;el.style.position='fixed';el.style.opacity='0';document.body.append(el);el.select();let ok=false;try{ok=document.execCommand('copy');}catch{}el.remove();return ok;}}
 async function shareProject(payload){if(active==='home'&&!Object.hasOwn(TYPES,payload?.type))return;const type=Object.hasOwn(TYPES,payload?.type)?payload.type:active;const p=capture(type,payload?.state);if(!validProject(p)){toast('This project is too large for a link. Use Export JSON.');return;}const url=new URL(location.href);url.hash=packProject(p);$('#share-link').value=url.href;if(url.href.length>18000){toast('For this larger project, Export JSON is easier to share.');showDialog('#share-dialog');return;}if(await copyText(url.href))toast('Project link copied. Site access permissions still apply.');else{showDialog('#share-dialog');$('#share-link').select();}}
 function renderPicker(){
- const q=$('#picker-search').value.trim().toLowerCase(),isHero=pickerKind==='hero';
- const all=isHero?HEROES:ITEMS;
- const list=all.filter(x=>!pickerExclude.has(x.id)&&(isHero||pickerCategory==='All'||x.kind===pickerCategory)&&`${x.name} ${x.alias||''} ${x.search||''}`.toLowerCase().includes(q));
- $('#picker-categories').innerHTML=isHero?'':['All','Equipment','Components','Consumables','Recipes'].map(k=>`<button data-item-category="${k}" class="${pickerCategory===k?'active':''}">${k}</button>`).join('');
- $('#picker-count').textContent=`${list.length} ${isHero?'heroes':'items'} · v7.07b1`;
- $('#picker-grid').innerHTML=list.length?list.map(x=>`<button class="picker-option" data-pick-id="${esc(x.id)}">${isHero?heroImage(x):itemImage(x)}<span><strong>${esc(x.name)}</strong><small>${esc(isHero?x.alias||x.attackType:x.kind+' · '+x.cost+' gold')}</small></span></button>`).join(''):'<div class="empty-state">No matches. Try another name or category.</div>';
+ const q=$('#picker-search').value.trim().toLowerCase(),isHero=['hero','hero-library'].includes(pickerKind);
+ const list=isHero?filterHeroes(HEROES,{attribute:pickerAttribute,search:q,excludeIds:pickerExclude}):ITEMS.filter(x=>!pickerExclude.has(x.id)&&(pickerCategory==='All'||x.kind===pickerCategory)&&`${x.name} ${x.search||''}`.toLowerCase().includes(q));
+ if(isHero){
+  const counts=heroAttributeCounts(HEROES,{search:q,excludeIds:pickerExclude});
+  $('#picker-categories').innerHTML=[{id:'all',label:'All heroes'},...HERO_ATTRIBUTES].map(a=>`<button data-hero-attribute="${a.id}" class="hero-category hero-category-${a.id} ${pickerAttribute===a.id?'active':''}" aria-pressed="${pickerAttribute===a.id}">${a.label}<span>${counts[a.id]}</span></button>`).join('');
+ }else $('#picker-categories').innerHTML=['All','Equipment','Components','Consumables','Recipes'].map(k=>`<button data-item-category="${k}" class="${pickerCategory===k?'active':''}" aria-pressed="${pickerCategory===k}">${k}</button>`).join('');
+ $('#picker-count').textContent=`${list.length} ${isHero?(list.length===1?'hero':'heroes'):(list.length===1?'item':'items')}${isHero&&pickerAttribute!=='all'?' · '+primaryAttribute(pickerAttribute).label:''} · v7.07b1`;
+ $('#picker-grid').innerHTML=list.length?list.map(x=>`<button class="picker-option" data-pick-id="${esc(x.id)}">${isHero?heroImage(x):itemImage(x)}<span><strong>${esc(x.name)}</strong><small>${esc(isHero?x.alias||x.attackType:x.kind+' · '+x.cost+' gold')}</small>${isHero?`<span class="picker-hero-meta">${heroAttributeBadge(x,{long:true})}<small>${x.attackType==='melee'?'Melee':'Ranged'}</small></span>`:''}</span></button>`).join(''):'<div class="empty-state">No matches. Try another name or category.</div>';
+}
+function showHeroDetails(id){
+ const hero=HEROES.find(h=>h.id===id);if(!hero)return;
+ const attribute=primaryAttribute(hero),roles={1:'Carry',2:'Mid',3:'Offlane',4:'Soft support',5:'Hard support'};
+ $('#hero-detail-title').textContent=hero.name;
+ $('#hero-detail-body').innerHTML=`<div class="hero-catalog-heading">${heroImage(hero)}<div><p>${esc(hero.alias||'')}</p>${heroAttributeBadge(hero,{long:true})}<span class="hero-catalog-attack">${hero.attackType==='melee'?'Melee':'Ranged'} attacks</span></div></div><p class="hero-catalog-primary"><strong>Primary attribute: ${esc(attribute?.label||'Unavailable')}</strong><span>Classification from the Dota 1 v7.07b1 map.</span></p><p class="hero-catalog-roles"><strong>Suggested positions</strong><span>${hero.roles.map(r=>`P${r} · ${roles[r]}`).join(' / ')}</span></p>`;
+ showDialog('#hero-detail');
 }
 function showItemDetails(id){const item=ITEMS.find(x=>x.id===id);if(!item)return;$('#item-detail-title').textContent=item.name;$('#item-detail-body').innerHTML=`<div class="catalog-item-heading">${itemImage(item)}<p>${esc(item.kind)} · ${item.cost} gold<br><small>v7.07b1 · ${esc(item.rawcode)}</small></p></div><div class="catalog-description">${esc(item.description||'No additional tooltip text in the map profile.')}</div><p class="privacy-note">${esc(item.evidence)} Special effects and active abilities are described here; the stat calculator models carried passive bonuses only.</p>`;showDialog('#item-detail');}
-function choose(kind,options={}){if(pickerResolve)pickerResolve(null);pickerKind=kind;pickerCategory='All';pickerExclude=new Set(options.excludeIds||[]);$('#picker-title').textContent=options.title||(kind==='hero'?'Choose a hero.':'Choose an item.');$('#picker-eyebrow').textContent=kind==='hero'?'HERO CATALOG':'ITEM CATALOG';$('#picker-description').textContent=kind==='hero'?'Classic hero roster with curated positions and ability tags. Already selected heroes are hidden.':'Passive item bonuses come from the v7.07b1 map. Automatic totals exclude learned skills, active buffs and listed special effects.';$('#picker-search').placeholder=kind==='hero'?'Search hero or classic name…':'Search items…';$('#picker-search').value='';renderPicker();showDialog('#picker-dialog');return new Promise(resolve=>{pickerResolve=resolve;});}
+function choose(kind,options={}){
+ if(pickerResolve)pickerResolve(null);
+ pickerKind=kind;pickerCategory='All';pickerAttribute='all';pickerExclude=new Set(options.excludeIds||[]);
+ const isHero=['hero','hero-library'].includes(kind);
+ $('#picker-title').textContent=options.title||(isHero?'Choose a hero.':'Choose an item.');
+ $('#picker-eyebrow').textContent=isHero?'HERO CATALOG':'ITEM CATALOG';
+ $('#picker-description').textContent=isHero?(kind==='hero-library'?'All 112 heroes grouped by their primary attribute: Strength, Agility or Intelligence. Select a hero to see its attribute and suggested positions.':'Choose Strength, Agility or Intelligence to filter heroes by primary attribute. Already selected or excluded heroes are hidden.'):'Passive item bonuses come from the v7.07b1 map. Automatic totals exclude learned skills, active buffs and listed special effects.';
+ $('#picker-search').placeholder=isHero?'Search hero or classic name…':'Search items…';$('#picker-search').value='';renderPicker();showDialog('#picker-dialog');return new Promise(resolve=>{pickerResolve=resolve;});
+}
 const hooks={onSave:saveProject,onShare:shareProject,toast,chooseHero:opts=>choose('hero',opts),chooseItem:opts=>choose('item',opts)};
 mounted.draft=mountDraft($('#draft-view'),hooks);mounted.duel=mountDuel($('#duel-view'),hooks);mounted.tactics=mountTactics($('#tactics-view'),hooks);
 for(const type of Object.keys(TYPES))syncTitle(type);
 
-document.addEventListener('click',e=>{const category=e.target.closest('[data-item-category]');if(category){pickerCategory=category.dataset.itemCategory;renderPicker();}const nav=e.target.closest('[data-workspace-tool]');if(nav)selectTool(nav.dataset.workspaceTool);if(e.target.closest('.close-modal'))e.target.closest('dialog').close();const pick=e.target.closest('[data-pick-id]');if(pick&&pickerKind==='library'){showItemDetails(pick.dataset.pickId);return;}if(pick&&pickerResolve){const resolve=pickerResolve;pickerResolve=null;$('#picker-dialog').close();resolve(pick.dataset.pickId);}const load=e.target.closest('[data-load-project]');if(load){const p=readProjects()[Number(load.dataset.loadProject)];if(p&&openProject(p)){$('#saved-dialog').close();toast('Project loaded.');}}const del=e.target.closest('[data-delete-project]');if(del){const all=readProjects();all.splice(Number(del.dataset.deleteProject),1);try{localStorage.setItem(STORE,JSON.stringify(all));renderSaved();toast('Saved copy removed. The open project is unchanged.');}catch{toast('Browser storage is unavailable.');}}});
+document.addEventListener('click',e=>{const attribute=e.target.closest('[data-hero-attribute]');if(attribute){pickerAttribute=HERO_ATTRIBUTES.some(a=>a.id===attribute.dataset.heroAttribute)?attribute.dataset.heroAttribute:'all';renderPicker();}const category=e.target.closest('[data-item-category]');if(category){pickerCategory=category.dataset.itemCategory;renderPicker();}const nav=e.target.closest('[data-workspace-tool]');if(nav)selectTool(nav.dataset.workspaceTool);if(e.target.closest('.close-modal'))e.target.closest('dialog').close();const pick=e.target.closest('[data-pick-id]');if(pick&&pickerKind==='hero-library'){showHeroDetails(pick.dataset.pickId);return;}if(pick&&pickerKind==='library'){showItemDetails(pick.dataset.pickId);return;}if(pick&&pickerResolve){const resolve=pickerResolve;pickerResolve=null;$('#picker-dialog').close();resolve(pick.dataset.pickId);}const load=e.target.closest('[data-load-project]');if(load){const p=readProjects()[Number(load.dataset.loadProject)];if(p&&openProject(p)){$('#saved-dialog').close();toast('Project loaded.');}}const del=e.target.closest('[data-delete-project]');if(del){const all=readProjects();all.splice(Number(del.dataset.deleteProject),1);try{localStorage.setItem(STORE,JSON.stringify(all));renderSaved();toast('Saved copy removed. The open project is unchanged.');}catch{toast('Browser storage is unavailable.');}}});
+for(const id of ['open-heroes','mobile-heroes'])$('#'+id).addEventListener('click',()=>choose('hero-library',{title:'Heroes by primary attribute'}));
 for(const id of ['open-items','mobile-items'])$('#'+id).addEventListener('click',()=>choose('library',{title:'All items · v7.07b1'}));
 $('#picker-dialog').addEventListener('close',()=>{if(pickerResolve){const resolve=pickerResolve;pickerResolve=null;resolve(null);}});$('#picker-search').addEventListener('input',renderPicker);
 document.addEventListener('input',e=>{if(e.target.closest('.tool-view'))syncTitle();});
