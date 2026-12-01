@@ -1,0 +1,19 @@
+Dota Lab — actual Warcraft III visual assets for v7.07b1
+
+Hero model paths, modelScale and tint metadata are taken from the exact map's UnitUI table, mapped through the map's hero-selection registry. All112 hero descriptors resolve their MDX geometry and normal BLP textures. These are the map-selected base forms/default skins, not invented or substitute hero models. Transformation models and optional cosmetic skins are not currently selected.
+
+Source priority: (1) exact DotA_Allstars_7.07b1.w3x, (2) its required official dota707a4files.mpq archive, (3) the corresponding classic Warcraft III base paths from the public WarRaft/War3.mpq asset mirror. Custom map assets take precedence over base assets at the same path.23 hero models are in the official map resource pack and89 use classic base models.
+
+Exact map: https://maps.d1map.net/dota/7.07/DotA_Allstars_7.07b1.w3x
+Map SHA256: bc8d9cbf642fdf1a942f03988657cf263faa92b690467dd58fd4aad858910e40
+Official resource pack: https://maps.d1map.net/dota/7.07/dota707a4files.mpq
+Base asset mirror: https://github.com/WarRaft/War3.mpq
+Base revision observed during extraction: c740c80cb7a78c9ea51208669dd52a0b1846b565
+
+Skill and basic-attack effect paths are taken from the same map's AbilityUI, UnitWeapons/object overrides, LightningData and skill JASS. Skill effects currently cover the9 playable starter skills, plus exact projectile paths for ranged base attacks when available. Projectile travel and effect timing remain visual approximations of the arena's existing combat model; this does not execute the Warcraft III gameplay runtime.
+
+Original binary MDX geometry/animation and BLP textures are retained. The renderer uses the MIT-licensed war3-model library to render actual model bones/materials/particles and the MIT-licensed Three.js library for the training ground. Team-color and team-glow replaceable textures follow the model format. Beam BLP images also have decoded PNG copies for the scene renderer. PNG decoding does not alter the underlying source BLP file.
+
+Warcraft III models, textures and artwork belong to Blizzard Entertainment and their respective creators. No ownership of the source artwork is claimed. Library licenses are included under vendor/.
+
+Per-file source paths, SHA256 hashes and byte counts are recorded in asset-manifest.json. No complete game archives or executable game code are included.

@@ -2,7 +2,7 @@ import {HERO_ATTRIBUTES,primaryAttribute,heroAttributeBadge,filterHeroes,heroAtt
 import {HEROES,ITEMS,MAP_VERSION} from './catalog.mjs?v=primary-attributes-20261201';
 import {escapeHTML as esc,heroImage,itemImage} from './common.mjs';
 import {mountDraft} from './draft.mjs?v=primary-attributes-20261201';
-import {mountDuel} from './duel.mjs?v=duel-arena-20261201';
+import {mountDuel} from './duel.mjs?v=arena3d-20261202';
 import {mountTactics} from './tactics.mjs?v=primary-attributes-20261201';
 import {isProject as validProject,packProject,unpackProject,MAX_PROJECT_BYTES} from './projects.mjs';
 

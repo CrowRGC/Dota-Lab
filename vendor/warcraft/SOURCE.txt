@@ -1,0 +1,7 @@
+war3-model 4.0.1
+Source: https://registry.npmjs.org/war3-model/-/war3-model-4.0.1.tgz
+Project: https://github.com/4eb0da/war3-model
+License: MIT (LICENSE.txt)
+The self-contained ESM build is vendored unchanged; no CDN is used at runtime.
+It parses original Warcraft III MDX geometry, animation and BLP textures and renders them through WebGL.
+Game model and texture asset provenance is documented separately in assets/warcraft/SOURCE.txt.

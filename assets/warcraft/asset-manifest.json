@@ -1,0 +1,3146 @@
+{
+  "map": "DotA_Allstars_7.07b1.w3x",
+  "mapSha256": "bc8d9cbf642fdf1a942f03988657cf263faa92b690467dd58fd4aad858910e40",
+  "mapSource": "https://maps.d1map.net/dota/7.07/DotA_Allstars_7.07b1.w3x",
+  "officialPackSource": "https://maps.d1map.net/dota/7.07/dota707a4files.mpq",
+  "baseAssetRepository": "https://github.com/WarRaft/War3.mpq",
+  "baseAssetRevision": "c740c80cb7a78c9ea51208669dd52a0b1846b565",
+  "heroCount": 112,
+  "completeHeroes": 112,
+  "uniqueEffects": 62,
+  "completeEffects": 62,
+  "assets": [
+    {
+      "path": "Abilities\\Spells\\Demon\\DemonBoltImpact\\DemonBoltImpact.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4738943ab60e77a2c88b079f7edd2c02d832986e5bee8a2c4921c7d040b46d0b",
+      "bytes": 8000
+    },
+    {
+      "path": "Abilities\\Spells\\Human\\StormBolt\\StormBoltMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "06bf531f7907bed58613b09ad04ff2e84400fcac2322c37f8e8994f2caadfb84",
+      "bytes": 37213
+    },
+    {
+      "path": "Abilities\\Spells\\Items\\OrbVenom\\OrbVenomMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "609ecdc8d27a47e6d3cf679560fc9af572ed8ba1e44cbcb34d707ed7c5137406",
+      "bytes": 4922
+    },
+    {
+      "path": "Abilities\\Spells\\NightElf\\SpiritOfVengeance\\SpiritOfVengeanceBirthMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "08e06907809595eeff485b1e80f8e89e433341c8b26d502762e23ded0b6b32c1",
+      "bytes": 5515
+    },
+    {
+      "path": "Abilities\\Spells\\Orc\\LightningBolt\\LightningBoltMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "faeab7939f614719fe68da5090d97aee0fc432534a0eca0c5f07f81d249809ef",
+      "bytes": 24408
+    },
+    {
+      "path": "Abilities\\Spells\\Other\\BlackArrow\\BlackArrowMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "627b83a7044878023ad29eda168b274cac86b1685411cc159467a1d1c5af6a24",
+      "bytes": 7902
+    },
+    {
+      "path": "Abilities\\Spells\\Other\\ForkedLightning\\ForkedLightningTarget.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b15a9016369d6a62a2527a6340c374bfc243a289f84c019c66a95666ac58e937",
+      "bytes": 4794
+    },
+    {
+      "path": "Abilities\\Spells\\Undead\\DarkRitual\\DarkRitualTarget.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "159d93723ed3d75fd47f49f8fb348a69597db9a0f1c74b1c6a76a6f1b91ef1be",
+      "bytes": 11428
+    },
+    {
+      "path": "abilities\\Spells\\Undead\\Impale\\ImpaleArm.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9def09e43b0d1f8e283d331e2bbb26252b4a398d771ba499f3a98eb98a04a67d",
+      "bytes": 4394
+    },
+    {
+      "path": "Abilities\\Spells\\Undead\\Impale\\ImpaleHitTarget.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "871e51f85c3877f8560011cd88041022b99a317184f238244338a333f64a3b57",
+      "bytes": 5900
+    },
+    {
+      "path": "Abilities\\Spells\\Undead\\Impale\\ImpaleMissTarget.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "540f3de8b371f5694b1e45571bbe68e776f3b598c20d36df3845fbf31a34ba52",
+      "bytes": 6240
+    },
+    {
+      "path": "abilities\\Spells\\Undead\\OrbOfDeath\\Annihil.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c4985d31aa62c38d601f5062efa0c7e2f269ec17e5b4a4d97732848197eca802",
+      "bytes": 25331
+    },
+    {
+      "path": "Abilities\\Spells\\Undead\\OrbOfDeath\\AnnihilationMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b5e8037cedaf5b8efaa1748c5620233758f8207897be2a84d9428f4428de42a0",
+      "bytes": 10896
+    },
+    {
+      "path": "abilities\\Spells\\Undead\\OrbOfDeath\\Purple_Glow_Dim.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2cb5881adc9f1cacdde8ed46c9ad6d21371bac9d022b2322512804fbc9b7d426",
+      "bytes": 1917
+    },
+    {
+      "path": "Abilities\\Spells\\Undead\\VampiricAura\\AuraRune6.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9a4914a1addf019425c4244cba262488cccc16043d7d7d0fd74d1c737ae3552e",
+      "bytes": 63721
+    },
+    {
+      "path": "Abilities\\Weapons\\Arrow\\ArrowMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7e2ab1ee5d018a79e7d0ab5538a140dce1b972909162283641f7b7b6b4cfd366",
+      "bytes": 2580
+    },
+    {
+      "path": "Abilities\\Weapons\\AvengerMissile\\AvengerMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "48b1eb84e434e44cf806e026454f6e733eac70fec58ed6259cc0d9af49df3a5b",
+      "bytes": 5267
+    },
+    {
+      "path": "Abilities\\Weapons\\AvengerMissile\\Ghost1Mod.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4e12f42db6d836e2fdc4098ac746c237322d224795bfa6886ccf90084d367ac3",
+      "bytes": 2342
+    },
+    {
+      "path": "Abilities\\Weapons\\Axe\\AxeMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4d028300a141c73d04b1ead3c92de8056bab8098a2f4c2ba8b9d206795a23e9a",
+      "bytes": 2866
+    },
+    {
+      "path": "abilities\\Weapons\\Axe\\TrollPink.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "da65fe90e18ea9ddf5a9081581562d38e48fe3386a7b442d5f643fbe37bcfd1f",
+      "bytes": 29615
+    },
+    {
+      "path": "Abilities\\Weapons\\BatTrollMissile\\BatTrollMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2ebfe16c56d8ffee0482215cfc19cc7de48610182c1c40e9b53785b550cd8611",
+      "bytes": 8630
+    },
+    {
+      "path": "Abilities\\Weapons\\BloodElfMissile\\BloodElfMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "11907d2171146761b4d85549c08d63dd72a45a325292b4279809a6c71757ec68",
+      "bytes": 5656
+    },
+    {
+      "path": "Abilities\\Weapons\\BloodElfSpellThiefMISSILE\\BloodElfSpellThiefMISSILE.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "364d29a062e20dcb6cb04b1549647625626628395cd4d1542a4348130a9bc9cc",
+      "bytes": 7207
+    },
+    {
+      "path": "Abilities\\Weapons\\Bolt\\BoltImpact.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d02a9d3051893ad284958217f6e5c1c849d9a182960d64e3640c59468af230fd",
+      "bytes": 15337
+    },
+    {
+      "path": "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "78b5cab02ce943a1eeb64c399c9af0195d528445a9923c7018a22eb5343acbd3",
+      "bytes": 8322
+    },
+    {
+      "path": "Abilities\\Weapons\\CryptFiendMissile\\CryptFiendMissile.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "1f8d02af8b3aa5bccd45dc4b890f3090fe34b887bfff3f0dde45c2e02543c553",
+      "bytes": 63852
+    },
+    {
+      "path": "Abilities\\Weapons\\DemonHunterMissile\\DemonHunterMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "506d0bf1a9f278fa5bb0456d85bba94ce8f9e7f495fe304e77c7897eaecaed52",
+      "bytes": 6634
+    },
+    {
+      "path": "Abilities\\Weapons\\DragonHawkMissile\\DragonHawkMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2e73002ac9194804e8dcf4b81a96472bb2c38520683d802e885da9a4c4c63e07",
+      "bytes": 2398
+    },
+    {
+      "path": "Abilities\\Weapons\\Dryadmissile\\Dryadmissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "65dfabf361dd574f9f225e30d8b463becea3eb91a240a70130652f9df18b2df6",
+      "bytes": 4405
+    },
+    {
+      "path": "Abilities\\Weapons\\FaerieDragonMissile\\FaerieDragonMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "04001fdf91b28d7884addcf5a9ffe866e5cd2d2a7954211645de62df576db47d",
+      "bytes": 8509
+    },
+    {
+      "path": "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c312f1061df7773f39fe458c5d2563e5cddbad8a31e758a69b4acea7b7bd486f",
+      "bytes": 33839
+    },
+    {
+      "path": "abilities\\Weapons\\FireBallMissile\\Dust6Color.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "46b7e7802859ee3e7d3bc8ceab280bb6bb4633465a087f60db4e273beca37c7c",
+      "bytes": 4677
+    },
+    {
+      "path": "abilities\\Weapons\\FireBallMissile\\Dust6ColorRed.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "88270f12e1b266d6deea5ff633f82ddb9c19fe94760be96180a65f5c6dab9242",
+      "bytes": 4600
+    },
+    {
+      "path": "Abilities\\Weapons\\GreenDragonMissile\\GreenDragonMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d75c98fd3c5212f1c3ab44776b1ca3e3348e456b5a29e0e5f0fab98fa73fe156",
+      "bytes": 10469
+    },
+    {
+      "path": "abilities\\Weapons\\GryphonRiderMissile\\Griffon.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "22a9055e96f6bdf6eb92a42e3a83050777946bcd1d2c5cf61b8f0c5ae00e0d1f",
+      "bytes": 320968
+    },
+    {
+      "path": "Abilities\\Weapons\\GryphonRiderMissile\\GryphonRiderMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9164edbe3288baf5299a53ae519e0d36dbdcab3a28a0d69d0eca2e3d0e25dbbd",
+      "bytes": 11433
+    },
+    {
+      "path": "abilities\\weapons\\huntermissile\\huntermissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a467ebe11335c34f5de272e85545a9b7e0d3e94dd9306357258418be72348c23",
+      "bytes": 3076
+    },
+    {
+      "path": "Abilities\\Weapons\\IllidanMissile\\IllidanMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "fb470e52e6e05c3e29a8af2f7e1511c2bf3f890d4db878e4019da036fe250ae5",
+      "bytes": 6147
+    },
+    {
+      "path": "Abilities\\Weapons\\KeeperGroveMissile\\KeeperGroveMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "30f6f5a17baf8187388d5cb7e22d26a4b0146538581c3a8f22bb8edc450394a8",
+      "bytes": 50404
+    },
+    {
+      "path": "Abilities\\Weapons\\LichMissile\\LichMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7250f84b1e24f688a8c33a166e38521e206574a8050d3064d877633f455adcc6",
+      "bytes": 6834
+    },
+    {
+      "path": "Abilities\\Weapons\\MoonPriestessMissile\\MoonPriestessMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "984ae5db890de3cc616e3df2ead9278ca9881014adaf23c2ad09af4c4b203239",
+      "bytes": 5071
+    },
+    {
+      "path": "Abilities\\Weapons\\Mortar\\MortarMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e5d6e93e067ab2ce6d555fd429353a232d47596f62b11c77f9f8df3054ffe585",
+      "bytes": 27964
+    },
+    {
+      "path": "abilities\\Weapons\\Mortar\\Roman.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "27f543ee5e60b55baf831c587d4223c7a45b55c87e7aa13fb209f42a45839d6d",
+      "bytes": 6259
+    },
+    {
+      "path": "Abilities\\Weapons\\NagaArrowMissile\\NagaArrowMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e30f5a09dbe476f9a827ae43d97995887b7446af8758127605a77aaadfe06795",
+      "bytes": 2580
+    },
+    {
+      "path": "abilities\\Weapons\\PhoenixMissile\\RibbonMagic1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "27e1f7cb177967cf7d4be512c58a0cac204934a0cf259f70dc3989b7dc292c9d",
+      "bytes": 7764
+    },
+    {
+      "path": "Abilities\\Weapons\\PriestMissile\\PriestMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "930de351d19393af6d57607562e1e567de8f1f4ee238e0a611159ebdb48b377e",
+      "bytes": 48936
+    },
+    {
+      "path": "Abilities\\Weapons\\RexxarMissile\\RexxarMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "13b50cb0fc42ca2f3d148cb28dd58032d16b87e5e3189be002c847249543e2e0",
+      "bytes": 8869
+    },
+    {
+      "path": "Abilities\\Weapons\\Rifle\\RifleImpact.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "44bf749cc3bd7a9ef359d579add7737364b9847fc31b1905898b132a8cb51c8f",
+      "bytes": 4823
+    },
+    {
+      "path": "Abilities\\Weapons\\SeaElementalMissile\\SeaElementalMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b0ff5767b545d81818e31e602cd3f88e708bbe5879a6a3b339dc6227ea1a146c",
+      "bytes": 2929
+    },
+    {
+      "path": "Abilities\\Weapons\\SentinelMissile\\SentinelMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "11b0ec50975fe2ecd24530b51c404b1ce19908037f75ad7f3b2693385fbdf5d2",
+      "bytes": 7606
+    },
+    {
+      "path": "Abilities\\Weapons\\ShadowHunterMissile\\ShadowHunterMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f4329019bd8d1735bed3d5525c5e36d7a93c657e7541060603f99486c3997dc8",
+      "bytes": 8203
+    },
+    {
+      "path": "Abilities\\Weapons\\SpiritOfVengeanceMissile\\SpiritOfVengeanceMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5b0b55594f20d8a26acb034fe3ae834ad60d938a90ca5fd39c8a83c7f097485b",
+      "bytes": 4389
+    },
+    {
+      "path": "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "30bf275757c12a3aad0448a0f07b526117c8fe6cef78dc43180862f511070c13",
+      "bytes": 33839
+    },
+    {
+      "path": "Abilities\\Weapons\\VoidWalkerMissile\\VoidWalkerMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b9e1d043d367da5270a2c51e8c72ffbd51b233b413a6c5d1782d5716b5ca5c09",
+      "bytes": 7731
+    },
+    {
+      "path": "Abilities\\Weapons\\WardenMissile\\WardenMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7a3341380230b9a7b116a62c660bfe3a747186896fb37e11df2825eaba2beaf3",
+      "bytes": 3691
+    },
+    {
+      "path": "abilities\\Weapons\\WingedSerpentMissile\\GenericGlow2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "00e98ed130809f466c76aa769af83aa97b4e5d8342c434d92b76322afc5dc623",
+      "bytes": 8881
+    },
+    {
+      "path": "Abilities\\Weapons\\WingedSerpentMissile\\WingedSerpentMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9bfbeda0b261ab739ffc2e6226063af12b38511459c1ca3940f02ed466536c85",
+      "bytes": 11465
+    },
+    {
+      "path": "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorMissile.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "cf59957782d6031f4d844a1cdbb38e82e83d01efdd3612eb44ed7ee02fbe5eb6",
+      "bytes": 2879
+    },
+    {
+      "path": "abilities\\Weapons\\WitchDoctorMissile\\Yellow_Glow2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9cd89630bf2e3b2f63f61b0442d0b976d2824876831b635f1a98c16f470c7497",
+      "bytes": 4110
+    },
+    {
+      "path": "AZ_glow2.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "f5a5e62071aaf6d4e9a9bd789d286e51a31162e52c3e4777b103f6f821f8b3fb",
+      "bytes": 16338
+    },
+    {
+      "path": "AZ_Shockwave1t.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "2262b3d3c8fe93fb984f6ef95c7b6c35fbb41b7b3b4b0adfcb654b1e2f38d0e2",
+      "bytes": 11098
+    },
+    {
+      "path": "AZ_Shockwave31.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "534079ad6dc51239475fd338969bc227e5b9bf9f1900e4d7e56b76dd8f36889b",
+      "bytes": 78933
+    },
+    {
+      "path": "buildings\\Human\\ArcaneVault\\ArcaneVault.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c637b6a42831858fdc10e483bfbe351b99de2a13a8e0ffdf7e119e3bf00ec554",
+      "bytes": 54860
+    },
+    {
+      "path": "buildings\\NightElf\\AncientProtector\\AncientProtector.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "6f7d587ee48e7f26de1222d1db12fc33b7fa1b5bd8389eff96a3db29c0f28593",
+      "bytes": 96127
+    },
+    {
+      "path": "buildings\\NightElf\\AncientProtector\\db-rock.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "8cae6eec0fc1645b5b7565258fe80170cf39b572940f5a347b980f327e50eec3",
+      "bytes": 5792
+    },
+    {
+      "path": "Doodads\\Cinematic\\IllidanVictoryCinematic\\IllidanWing.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "3c30d8f528e538daa3d6baee0df5c57d3994f8b9dec45ac03df2e90566bed81c",
+      "bytes": 113844
+    },
+    {
+      "path": "Fire2x2.BLP",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "1cd3b1a4bb1abfee2233f867ab3e20234032f4113729f3f0a9f9ae90e437a9ab",
+      "bytes": 7907
+    },
+    {
+      "path": "H\\Bala\\Tichondrius\\Tichondrius.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "fa5bb9deee1ebf9c84eb6e0df55803abe82cfcc955099a5544d5fba20cfddfa4",
+      "bytes": 1362768
+    },
+    {
+      "path": "H\\Bane\\Default\\VoidWalker.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "ca579e2d3e14135fb9c477cd3f7dec8ac059793d9c90eba9321e9e1c2e05636b",
+      "bytes": 66096
+    },
+    {
+      "path": "H\\Centaur\\Default\\CentaurKhan.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "a13b92c9fce00e99e16edac5a88448d8a0e91e10753f0eac61dfc21273fe5b60",
+      "bytes": 158647
+    },
+    {
+      "path": "H\\Clockwerk\\AZ_FireOrange4x4.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "f7f4bcedd3d271ab9cdc62cdfc8e0a517efc9be9c6bb6cb7a9dd9c82e869f1aa",
+      "bytes": 202193
+    },
+    {
+      "path": "H\\Clockwerk\\Ch1.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "38f20312c120ba2499d9a345026521659f4fadd2dfbfd7085cd5a3d8b6963ab8",
+      "bytes": 429621
+    },
+    {
+      "path": "H\\Clockwerk\\Ch2.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "ab12824db804c5200098278b6f645f571d502135de2245872d26d1291badd75f",
+      "bytes": 176984
+    },
+    {
+      "path": "H\\Clockwerk\\Clockwerk.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "af71b0c9b7fd50c3ec19e8a30683cfd53fe0f9beac95973313a143ba53810d76",
+      "bytes": 358052
+    },
+    {
+      "path": "H\\Clockwerk\\fm_4x4sansanlizi.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "9647712b185aa708b064fa84b678c662347684a7b64d1f21647fa86039896aba",
+      "bytes": 226910
+    },
+    {
+      "path": "H\\Clockwerk\\Head2.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "7dcafd7278dfe3e5b919e0f509b1c0872f8101911e77833c9e554c77e60565a0",
+      "bytes": 443833
+    },
+    {
+      "path": "H\\Clockwerk\\Hook.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "ce110d4079e16b967570866bd1c22eaa15014ee3d91e06cb51b47f6c29495e59",
+      "bytes": 403682
+    },
+    {
+      "path": "H\\Clockwerk\\Misil.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "039e72e2eb930d34638d94936f7f59bae6222b9323477bc817c2c6353ee4cae4",
+      "bytes": 131870
+    },
+    {
+      "path": "H\\Clockwerk\\RibbonOrange.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "9c704d4343561aa1132c89bf7b31ecdf80136ecf05b7083e9b7fd31950bcdf48",
+      "bytes": 9223
+    },
+    {
+      "path": "H\\Jugger\\Default\\HeroChaosBladeMaster.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "30e0b26d06653d8aaf4deeaee040d157ad257a00ae18d207f8de112611432a1a",
+      "bytes": 180471
+    },
+    {
+      "path": "H\\Lina\\Default\\Sorceress.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "4b8612616206d41f959314a4a219d86a804c4c3aed042704079e359135e11559",
+      "bytes": 151189
+    },
+    {
+      "path": "H\\Lina\\LagunaBladeFX.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "2f31d61accbbb45d4e322684c02766367701bcbe197968beb95d7b67bc55e5c0",
+      "bytes": 4442
+    },
+    {
+      "path": "H\\Lina\\LightStrikeArray.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "f0f8e5e41945c58612a6c79db9895d47adcab83a4dcebc152c0eb08ea79c7039",
+      "bytes": 8304
+    },
+    {
+      "path": "H\\Lina\\LightStrikeArrayPre.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "772b7ff27d98064836daa4047f03706f4a8c2c9df6df22436d408a2b4a86ab3f",
+      "bytes": 8856
+    },
+    {
+      "path": "H\\Naix\\ghoul2grey.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "f01192a727e8dc2bfc7d83bf31d678ee23f28e98b1ceaacbf38a2751387d8333",
+      "bytes": 96855
+    },
+    {
+      "path": "H\\Naix\\MaderaBase.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "335bdffde0ac4ffe2e40b8678001cfdf10d26ecf0821b002066f1f36e97394fa",
+      "bytes": 46972
+    },
+    {
+      "path": "H\\Naix\\Naix.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "efe0a83006dd8312b3be87aaeede5141195ff50985881fab30237f373228fd32",
+      "bytes": 800770
+    },
+    {
+      "path": "H\\Ogre\\Magi\\OgreMagi.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "d1ada27c361dc8305b4614b9e61eacf73b6837a0cf433c9b5c49aafce536a890",
+      "bytes": 185238
+    },
+    {
+      "path": "H\\Riki\\SatyrTrickster\\ForsakenRogue_Dark.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "bc89bf58aaa1bf9ca8a5829a78bf4f530c9e896b05e4d1b94f6096b4e11d7cf7",
+      "bytes": 134539
+    },
+    {
+      "path": "H\\Riki\\SatyrTrickster\\Rikimaru.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "b5cc6053a95c5fe824defc4a677b36c5b1ee5722724cc2ab5e07782414be2fae",
+      "bytes": 230056
+    },
+    {
+      "path": "H\\Riki\\SatyrTrickster\\SatyrTrickster.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "5d2f659eee25a6ffdfaf004ba5e2d7862f11d2f1790f3c970eefd2ee0dcb68fd",
+      "bytes": 353502
+    },
+    {
+      "path": "H\\Riki\\SatyrTrickster\\Texture_GrayArmor.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "7547d6a801acfea3e9bc17faae81e56a2a30f0333795a6f58b82ca2524b9e0e6",
+      "bytes": 52016
+    },
+    {
+      "path": "H\\SF\\Default\\HeroFlameLord.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "a9f87ec50148389a16497e69ad6dd6182a7916225fb1c7993ec37c4fae8cea7f",
+      "bytes": 371725
+    },
+    {
+      "path": "H\\SkeletonKing\\SkeletonKing.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "65621929051da412d3fa4b47336cd3a473edcf8de67e10e30dd1f4e18df2d84d",
+      "bytes": 152731
+    },
+    {
+      "path": "H\\Slardar\\Default\\NagaRoyalGuard.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "7d3ed388feec986b6d5c76ccee38b8431d61793b37c6f2a7550680edc3a34305",
+      "bytes": 232352
+    },
+    {
+      "path": "H\\Slark\\Default\\MurlocNightcrawler.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "39e270912fe66d4fa9fdea03103f03412044707c29166e0ddb5f8d2f2dcebe8d",
+      "bytes": 123518
+    },
+    {
+      "path": "H\\Tiny\\Default\\MountainGiant.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "0916f09b7ca26c5cc0659ce305211ccfa1c571d1093b851e5610a60650b1a7e5",
+      "bytes": 128361
+    },
+    {
+      "path": "H\\Undying\\Default\\Zombie.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "f8042ec9252ee73f010d4eb2f7fd7e58f2ce8eddf8ae55abfb04680c910fc89f",
+      "bytes": 83754
+    },
+    {
+      "path": "H\\Veno\\Default\\Hydralisk.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "d905f567180d24d50e809150dc10598ff9c262f928f13a5925b3812b5e90eb0b",
+      "bytes": 55690
+    },
+    {
+      "path": "H\\Viper\\Default\\WindSerpent.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "58b96eb4e0e216de5fba4522a4725b01b6e89e04996d85736c240889c24cb7b1",
+      "bytes": 93918
+    },
+    {
+      "path": "ReplaceableTextures\\AshenvaleTree\\AshenTree.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "54314c1666fb6867becfecde50167a8f43fc5165906dc87e95241ec59b6e0a36",
+      "bytes": 87864
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNCMNova.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "3a269366bead1b1e9c1b99a5fee4cec528d190fa2b1a94473ac961929499699c",
+      "bytes": 12694
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNImpale.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1a64e5eddd7f1996b11c74f1f980cd1ad9dd88963c689ff7244686fc29e2a429",
+      "bytes": 7623
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNLinaBlade.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "9a5b0b894a0ae6a52e90df2b416edbea03e7541e63391a19d1cb70df9c2c5f0a",
+      "bytes": 12450
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNLinaDragon.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "15b4448b83d494b9337b7001071e37d5829976e4589c1cb329ffebdeb1ee1116",
+      "bytes": 13180
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNLionFinger.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "32f92335c8290cabdaaad63ba8e1b9e828f460cd2cb6bc0dabb7a7a70e9a24e6",
+      "bytes": 12648
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNSelfDestruct.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ad912d58099428b7d6627e3e9f49564bc16d210a95c7200ce56106d82b9f0420",
+      "bytes": 8779
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNStormBolt.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f2ac1d186f94e190bbf80cb4e5f09bb3db2d50d29f4e98b0e6fd0ed130570d39",
+      "bytes": 7592
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNZeusArc.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "93fe91289a5c0a5c84eaf029f8884b32368ba4c850ff18398c9311d3f777e0e4",
+      "bytes": 13729
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNZeusBolt.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "bcb751ccd6efe6f985e4ad07c6830b28d461245dba07d8ac71cff940fecc7c2e",
+      "bytes": 10406
+    },
+    {
+      "path": "ReplaceableTextures\\HeroMountainKing\\heromountainking.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c1490456534bfd772aadd2417acb78ea675bcd21afe03cf416b47f464da3d54e",
+      "bytes": 77982
+    },
+    {
+      "path": "ReplaceableTextures\\Splats\\BurrowSplat.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9094ff30fd68d840a9db39ffc4431fa6fcd087166ba9da322233fac3769f7ed7",
+      "bytes": 9164
+    },
+    {
+      "path": "ReplaceableTextures\\Splats\\ThornyShieldUberSplat.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "13250f5cbd76d3c90f58c974a5906764ddc185983faff82b7aa199d141a13f2d",
+      "bytes": 32900
+    },
+    {
+      "path": "ReplaceableTextures\\Splats\\ThunderClapUbersplat.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0499a000dd13df302db42e57f69dd782ddbc471e011b7fd9da175903b3510b66",
+      "bytes": 133355
+    },
+    {
+      "path": "ReplaceableTextures\\TeamColor\\TeamColor00.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "db8efb0a2d76cb4e472c3395086f35391a25c81760509dc58ed109b79e1b9ef6",
+      "bytes": 1368
+    },
+    {
+      "path": "ReplaceableTextures\\TeamGlow\\TeamGlow00.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bfc0800307b317b820ee786e5c9587a13893f158f37680672bd98e077c923c38",
+      "bytes": 1655
+    },
+    {
+      "path": "ReplaceableTextures\\TeamGlow\\TeamGlow06.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "487161ac56e96ecf5bf0aa92bf2c2fa48afb7f0c0ee9ceec996b8b5e17dee03d",
+      "bytes": 1677
+    },
+    {
+      "path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "6ce87e14a5f129cf390531660803694f13e44fc25dba05ff2853c7a622f0fc56",
+      "bytes": 118666
+    },
+    {
+      "path": "ReplaceableTextures\\Weather\\CloudSingleFlat.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "81e07179b3e1504b67dc0ee67fe1056d0584b932ef6f9d5188a37cfb15f9e415",
+      "bytes": 3642
+    },
+    {
+      "path": "Splats\\LightningData.slk",
+      "source": "Exact DotA7.07b1 map archive",
+      "sha256": "fdb062e8ffb3b6c7d901632d9b82d9b24f1734f6aa1faa1d96374cd2b8de2c53",
+      "bytes": 19545
+    },
+    {
+      "path": "Textures\\Abomination.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "abeda0de846b224191edea1e8e6252fa7a5ac7aec36742a4cc765e846b482dc1",
+      "bytes": 125213
+    },
+    {
+      "path": "Textures\\AcidSplash1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "95153f0d4c4675dbc07fd0d9878d8911d2b12bfbb29aee6ed4f1483907437d64",
+      "bytes": 5005
+    },
+    {
+      "path": "Textures\\ArrowMissile.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7bb6bce545c6958fb78b6ebdc225bcd6e272a594e6cc535b0d8c0e8027cb2006",
+      "bytes": 7824
+    },
+    {
+      "path": "Textures\\Arthas.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e30542188a706a868b6fea944235a291892d3882817c798098382b1d10036fb8",
+      "bytes": 75923
+    },
+    {
+      "path": "Textures\\Arthas1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "8395fb41d4d931c46017e60aba6d879d0617345a34921aea83e83ecc39802b24",
+      "bytes": 192452
+    },
+    {
+      "path": "Textures\\Ball1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9fe3f74f7561d3d2c24079935a3d36d876d056b3a34e218d47ef03efc6986d2b",
+      "bytes": 3569
+    },
+    {
+      "path": "Textures\\banshee.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b6650fc5dc47d90855ad4ac2ee0ff174f199841bf932288a75b8a90408e0a13e",
+      "bytes": 75088
+    },
+    {
+      "path": "Textures\\BansheeRanger.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "600f2a196d59e965ee15a63d23511f821b899189e7a8ce155f155deb08b7168f",
+      "bytes": 229608
+    },
+    {
+      "path": "Textures\\BatTroll.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d60ecd4b538a08548e57b96bcce5ddc2381e8fbba1d57b2ec37165705917c2c2",
+      "bytes": 77115
+    },
+    {
+      "path": "Textures\\BeastMaster.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e717e948be93913d46bb9ac9ca6c43066f8bfbd827fb67226cf91889e2f7d575",
+      "bytes": 87873
+    },
+    {
+      "path": "Textures\\Black32.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e4598a894b0fcc2c30a24d1f54059e022acb064286b5fcc32883764ab4560e4f",
+      "bytes": 1503
+    },
+    {
+      "path": "Textures\\BloodBlobs1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "19e3a27170d799f479a88318cdb0e3f2a67e8c1a0c49d1be4219af84a1a3c9ba",
+      "bytes": 4296
+    },
+    {
+      "path": "Textures\\BloodElf-SpellThief.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f9e6b78e4332a9a608eae5c60605da81c9716f03efe75338d4cc23a53d5c8b25",
+      "bytes": 89128
+    },
+    {
+      "path": "Textures\\BloodElfBallz.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d1655e3fbef68ba2ae45427307efa1161589f255284f100d5fb3e8307b762f24",
+      "bytes": 6600
+    },
+    {
+      "path": "Textures\\BloodPriest.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b25c6037412194adaa0a32fe19173ab44ad534a990ba16d1961abb6197445b24",
+      "bytes": 79793
+    },
+    {
+      "path": "Textures\\BloodSplash.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1f3c0024601593540d97e9394fccf3709966ec8e158786bd20ca3fa2163f7431",
+      "bytes": 10643
+    },
+    {
+      "path": "Textures\\BloodSput.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bc2f8b65c3df1b4f0807f9fa984aa02a9e7fe4fe322d56547b883cc2a80132b4",
+      "bytes": 4871
+    },
+    {
+      "path": "Textures\\BloodWhiteSmall.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d33c2300a8b3b31e818fd7283de05ef0dacf11d9a9d0031efdcab7e6ebd3cbc0",
+      "bytes": 2025
+    },
+    {
+      "path": "Textures\\Blue_Glow2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "dcbf0770aa792883d3d7ad0b93052d5a9a1b264ac841dae43b7876f26cbfd793",
+      "bytes": 1958
+    },
+    {
+      "path": "Textures\\Blue_Star.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0cc216d07ca955d54600601e4c52f4df561413c310dd2830ad95efb31205c9c0",
+      "bytes": 4060
+    },
+    {
+      "path": "Textures\\Blue_Star2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "977ffdfed2e71d279e017bf87b628bb18b3060515ef74b081e184a8c8aa0e429",
+      "bytes": 3822
+    },
+    {
+      "path": "Textures\\BlueWaves.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e7d0827aac207d9a61ff60657e45afe59244c6dd4dbe30e3e14fc23ce405e539",
+      "bytes": 4032
+    },
+    {
+      "path": "Textures\\Clouds32_anim.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a7cd6304a389def3ece20a7d57ebae7715a53419eb50c74c2537da66ac692a20",
+      "bytes": 27909
+    },
+    {
+      "path": "Textures\\Clouds32anim128.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "36a4c5a5d5574c20517847cffdde5c4b13bc103afae8a64d8a72cc570eb3e953",
+      "bytes": 29643
+    },
+    {
+      "path": "Textures\\Clouds8x8.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "5dbfd98c7eb8775b6412f3726b7286687ab1cfff287901656c857bcc684be797",
+      "bytes": 126463
+    },
+    {
+      "path": "Textures\\Clouds8x8Black.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "67e4aa939ac8b20587f3a1d80df75a824e2964e7bd456637748395b94f44d841",
+      "bytes": 10704
+    },
+    {
+      "path": "Textures\\Clouds8x8Fade.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a3ff292c09e2f0712887f5c59d96ba312cb4fe49658044a17681b05a59673950",
+      "bytes": 77602
+    },
+    {
+      "path": "Textures\\Clouds8x8FadeWhite.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d901c825321da79c709a510015ee6d754ea5a9a0495ad70bd7a43837b48e3bd6",
+      "bytes": 23131
+    },
+    {
+      "path": "Textures\\Clouds8x8Fire.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f78c6653af9f43e01060814cef22b5b724cd817d9821755ec123ca17787931dd",
+      "bytes": 144037
+    },
+    {
+      "path": "Textures\\Clouds8x8Grey.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "773bef1c2330695c4362dc0768df756533d0ac829f46a075bbc3e5cca7966268",
+      "bytes": 30610
+    },
+    {
+      "path": "Textures\\Clouds8x8Mod.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "03026ad2ef7ff5287c926fb44e97aae9fd9ab298cfc9ae1c509c35cc461a3ac1",
+      "bytes": 70683
+    },
+    {
+      "path": "Textures\\Clouds8x8ModBlight.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f69853308661a99ca9caf7b96a5e3a297f337b16cf0f5a46672ee4de3363460d",
+      "bytes": 48385
+    },
+    {
+      "path": "Textures\\clouds_anim1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0ee1518a2f93a18dfa6e19939126472051102ba51744ea797612ca8cee76d2d6",
+      "bytes": 66935
+    },
+    {
+      "path": "Textures\\clouds_anim1_bw.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7d889dbb04f983d57ded2e6edaacd0fad5734feca7ba9e46d21bfc8f6110f239",
+      "bytes": 57115
+    },
+    {
+      "path": "Textures\\CloudSingle.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "255a9e8ac8847d2393389bd9c83f916de9eb8f1b73b6e934df355cfba054c746",
+      "bytes": 4430
+    },
+    {
+      "path": "textures\\CloudSingleBlend.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ca0ef96b04e93c9661666cbb92cca0da396e1f47996813724df371882ee485c0",
+      "bytes": 6785
+    },
+    {
+      "path": "Textures\\CryptFiend.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "df4aa9c41a04d9a8a848ef41ef8035bcf3397d6d06d80bb2c6bc837e4b49318b",
+      "bytes": 92418
+    },
+    {
+      "path": "Textures\\CrystalBall.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "088fba146151f69ab4eb920f4fb1537e446de399b7c57451c01d082cfbabca1a",
+      "bytes": 3245
+    },
+    {
+      "path": "Textures\\DeathScream.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "6576960a376c83e93ce94a96329d6cb0c1351d9cd6affde9d04f0eb6340f5e84",
+      "bytes": 15598
+    },
+    {
+      "path": "Textures\\Dryad.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0926c3a6e5e011db5fe77e74400c74d1057ca781f8f63172d9fc9b140bc8c14a",
+      "bytes": 103607
+    },
+    {
+      "path": "Textures\\Dust3.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "1ddfa0a54122f344d40fa9b53dfb30c734cbc605fe4c0685bad854c817755125",
+      "bytes": 7201
+    },
+    {
+      "path": "Textures\\Dust3x.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "31ad76beabea1edcf55dafda4d65ae7dad747354c99634b0d35aa1f88e540c69",
+      "bytes": 6050
+    },
+    {
+      "path": "Textures\\Dust5.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b68eeba061d22fcbca81c8b8142a4ee8262dae06f9f54777203a45bc64681971",
+      "bytes": 4694
+    },
+    {
+      "path": "Textures\\Dust5A.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4e61eb9a97de2d4ea94b3558d1350da267b85514ee2e680eed9eac18420727a6",
+      "bytes": 3014
+    },
+    {
+      "path": "Textures\\Dust5ABlack.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ec7214bb551df15c769faa89fea905b32356eea6f827ec538d99ed5704a8b0dc",
+      "bytes": 3014
+    },
+    {
+      "path": "Textures\\Dust6.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d3f72b04d8caf51c8bff9407a27147ff26d0f7abc9b61e2da046d3b1c61d4fd0",
+      "bytes": 4742
+    },
+    {
+      "path": "Textures\\Dust6Color.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d7f52dcbbaea4b3c260ff8e6d2b9293caf1d990d98a27ff63b84839f20df81d8",
+      "bytes": 4712
+    },
+    {
+      "path": "Textures\\E_Smoke_Anim256.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "95c52439be60ab038cc545f036d2761846ac8995fafb993e519a34bda23f66dd",
+      "bytes": 126500
+    },
+    {
+      "path": "Textures\\EarthSpirit_F3.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "9de0edf26b51c66de3b33bcf3f6877c2d195e4115266d3442e8dd6512b59f817",
+      "bytes": 37342
+    },
+    {
+      "path": "Textures\\Energy1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "477f9ba2c00ce622661fc7fcbbce169271dfa35c80712f4fe0eb08d55cd98658",
+      "bytes": 6310
+    },
+    {
+      "path": "Textures\\ensnare.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "95921733ba794200373e5a7fd784696d69093fadc1b36c79db195a23bd3d2933",
+      "bytes": 21660
+    },
+    {
+      "path": "Textures\\EQ_Rock2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c2a70f13977e0cc58f0de1cc0b37596dceeb3943a3896d88dfd490eb54c38e2b",
+      "bytes": 8249
+    },
+    {
+      "path": "Textures\\firering4.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5b3c610b6e56720d458ff81ff81b1fda30252ef435816c99bea38af83e1657c7",
+      "bytes": 3681
+    },
+    {
+      "path": "Textures\\Flame4.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "26df51c4809a1d89511cef95064802745292070a38a8d2486fc6fbc3383d0f92",
+      "bytes": 4011
+    },
+    {
+      "path": "Textures\\Flare.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c866d565f468b27c0bbcd06f0484d7f57c35d7aac2ccd58f0e84c818a3abdad2",
+      "bytes": 2436
+    },
+    {
+      "path": "Textures\\Frost2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "3af333e3cd4de7d582be9930e375fae10e2abf9a7b0a5366efa217bddc2e7162",
+      "bytes": 4943
+    },
+    {
+      "path": "Textures\\Frost3.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "67a5754d666e8d460a9bf796c2c9bc8ec10fcb5d24545c935c2435d3ca2ea19b",
+      "bytes": 5057
+    },
+    {
+      "path": "Textures\\GenericGlow1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a45356de8e41f93b5d9df76a8fcda95bc4cf502956c49ccb7b7b2469f0bdbdbc",
+      "bytes": 1755
+    },
+    {
+      "path": "Textures\\GenericGlow2_32.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "826acac20182ef2e08b4093d86b21550ef686fc60da93af4221eff75621240f1",
+      "bytes": 2589
+    },
+    {
+      "path": "Textures\\GenericGlow2_mip1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "52fc1ac08f0a453c1f7204f566f20860d734b4cf42e6493b40f1850264e7df88",
+      "bytes": 4521
+    },
+    {
+      "path": "Textures\\GenericGlow2b.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "af14264cc0b25bc8e58437c3e53539d53a8497aba5d292a3733e78f08af13086",
+      "bytes": 8364
+    },
+    {
+      "path": "Textures\\GenericGlow2c.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b13dbf0223cd16a0d3bb5f20a6d6d427980b467aa0343b3efbc1ea80145a9569",
+      "bytes": 7575
+    },
+    {
+      "path": "Textures\\GenericGlow33b_A.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "f11c5ebf5d554567db0cced264365b42e5a3a5755d75e906068231e0824d0681",
+      "bytes": 12854
+    },
+    {
+      "path": "Textures\\GenericGlow64.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e2d02637d2505a9486877fb96a1b0a427d6d21726b4353e0483f1452da791fef",
+      "bytes": 3484
+    },
+    {
+      "path": "Textures\\GenericGlowFaded.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "7e016b432579134ba76d79ca2ccd1bb732eb0a3a73472625df22c3a1d05e0086",
+      "bytes": 11896
+    },
+    {
+      "path": "Textures\\GenericGlowX.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a05f52be1487c09a9d67057f16b10c3d0a46bf2ccbce3130a492be850514ebcd",
+      "bytes": 2222
+    },
+    {
+      "path": "Textures\\Ghost2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0225ffcefdfe95fd308cf12881b142cd8a1656dbfc282748a73a01d82987c18c",
+      "bytes": 3962
+    },
+    {
+      "path": "Textures\\GOLDCoin.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c95c24347e29b4695afec4221cc781d6221eb4bd65fae1b6b1ba97102fc7e946",
+      "bytes": 18362
+    },
+    {
+      "path": "Textures\\grad2b.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "34a185638fb0ab0db4df2a56f3328d62f8a455813c28f9516596975a1be09773",
+      "bytes": 3757
+    },
+    {
+      "path": "Textures\\grad2d.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "002270ca6a18b7c13edc48092dd75241caa4633b981f92adfafef8b22fb4b952",
+      "bytes": 5705
+    },
+    {
+      "path": "Textures\\grad3.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "57d93733f25ec8e7f1b2785f6e1853db667d4e5edcb0fd0e8618199e7a52544d",
+      "bytes": 3913
+    },
+    {
+      "path": "Textures\\grad6.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "10b8d74de7259899a9ec6dac374d0f081c40e5b608175316b158a077216be0e9",
+      "bytes": 3394
+    },
+    {
+      "path": "Textures\\Green_Glow2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e12b0669614dcfc74051d15adceaf7c41460bce4cda50a46d14932227a84e65a",
+      "bytes": 1838
+    },
+    {
+      "path": "Textures\\Green_Glow3.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e7ce9f685ae3581efb31eb805db783cee20528f94bb061128a312b52bfaca4ce",
+      "bytes": 2016
+    },
+    {
+      "path": "Textures\\Green_Star.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b55054ad11e9f21b0a44331a442b5c19318ca459d1d25df8eee10780cfc6e2d4",
+      "bytes": 3612
+    },
+    {
+      "path": "Textures\\Green_Star2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7227f0b8c2f81589cc8ccb91f92588fd8dd33ec3e9fd2f3928b42d95c0b14152",
+      "bytes": 4347
+    },
+    {
+      "path": "Textures\\gutz.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e60d550b8f426f2740159cafc1844c648556d1983914b2c72dfbd4843449490c",
+      "bytes": 32988
+    },
+    {
+      "path": "Textures\\gyrocopter.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b9d0a8e0fb68196c777432073539e1462da4f154595f5d4eca24fa74410ca3dd",
+      "bytes": 107766
+    },
+    {
+      "path": "Textures\\Headhunter.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d942872e79c9849139717c68f195bff0bb6c836daf39a061ba8c137f3de98ac3",
+      "bytes": 89450
+    },
+    {
+      "path": "Textures\\HellscreamChaos.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "fc11695f202151a0be12ee09a4e9d7df91ce4b4b22897dcecf1f8fce85c19388",
+      "bytes": 72027
+    },
+    {
+      "path": "Textures\\Hero_BloodElf.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "45fbca189efc190145cbaacfe7fef4a80707d350293eccd33220c3110854e4aa",
+      "bytes": 847476
+    },
+    {
+      "path": "Textures\\HeroAvatarFlame.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "3526ba3f2ef88ff724ff0a65a37b4d55f1bb089368d94b7d7f752d0e69d4037d",
+      "bytes": 229982
+    },
+    {
+      "path": "Textures\\HeroBladeMaster.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bef42b0db92c8a77967465e31382fe53c978649beed279316361cdbd57759dc8",
+      "bytes": 83863
+    },
+    {
+      "path": "textures\\HeroCryptLord.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4b0415ef6ee0c1a39a257791d89e18d352c726f9ea11230dd4350ab1e4cebe8e",
+      "bytes": 114435
+    },
+    {
+      "path": "Textures\\HeroDemonHunter.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5c7138b3a2fd09b7a2853e1814c6e9341354f5099ff2bb791204b0d3627ea520",
+      "bytes": 106223
+    },
+    {
+      "path": "Textures\\HeroGoblinAlchemistBLUE.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "be5d339c1664e657874585f5bad0bd97a10be386643e64900cd772cc8c42ccd7",
+      "bytes": 155545
+    },
+    {
+      "path": "Textures\\HeroLich-0.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "fd46d7d4434401acd77f45476e736a09f43b97a72178e24323c5efd05d681875",
+      "bytes": 82520
+    },
+    {
+      "path": "Textures\\HeroLich.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "21f22b819232c59c95bafd268710e794c06d5b7a7de739f807ef05dc457ec898",
+      "bytes": 86435
+    },
+    {
+      "path": "Textures\\heromountainking.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b1a1791e42378ef7c3c0a66e86d4b3ee34211d0700de7fdac60e1acaff87c5d9",
+      "bytes": 77979
+    },
+    {
+      "path": "Textures\\HeroNagaSeawitch.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "70e23f0122871d061272d3c398922aeff9a92d47e92a6c61094c8b7f19156f1b",
+      "bytes": 95266
+    },
+    {
+      "path": "Textures\\HeroRanger.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "645c32a1045c286defbd2001e2fd6906f86542bf60d4a7f33a8bf9f310caf52e",
+      "bytes": 84082
+    },
+    {
+      "path": "Textures\\HeroShadowHunter.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c6890725596647d4e37562b1601d75eb63f3260b99deb088d0d61c4903a98ec9",
+      "bytes": 101251
+    },
+    {
+      "path": "Textures\\HeroTinker.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c8785ca4362dcb32fae06e9d4b9519462af65c9d63b8fa3a08256eea955bda56",
+      "bytes": 86714
+    },
+    {
+      "path": "Textures\\Ice.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "43444bce1c6c162d8413a52a2a14defc59449a62021b31738d81e11b4d53918d",
+      "bytes": 3915
+    },
+    {
+      "path": "Textures\\Illidan.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ce82e61265bb0de072d60ef73d8748d9f39908129d7816a4a9c6cd117caaa819",
+      "bytes": 93777
+    },
+    {
+      "path": "Textures\\IronRaven.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "3ed8309dc260ea30e7813c8d0c69a76426e66a7ec0e499b571c5a4a5e51826ea",
+      "bytes": 88653
+    },
+    {
+      "path": "Textures\\Keeperofthegrove.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "297687da98ba69ed658d3eb1c45f18ed14c61f5014a791d4fba84a6038c59930",
+      "bytes": 119098
+    },
+    {
+      "path": "Textures\\KeeperVines.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "81f11beeb804edf804edcdaa14c873458b95d69bcf7127b76d1b31a20aabef25",
+      "bytes": 12158
+    },
+    {
+      "path": "Textures\\KelThuzad.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a00af76114d2b747ccd379ba29d84311bd06cc59c1625fdb5cb4982cb71de8e9",
+      "bytes": 78791
+    },
+    {
+      "path": "Textures\\Kiljaeden.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a46ca2e46456a7f183b338605552abfc61a24f4b1081d8d24235be24f9a2c6c3",
+      "bytes": 76523
+    },
+    {
+      "path": "Textures\\Knife_spinningBlade.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "8af6a55adfcc3652abd340ed54d5387eab62edf12409e4b3d9a4683208faddf6",
+      "bytes": 9675
+    },
+    {
+      "path": "Textures\\KotoBeast.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "fc05a2a4564b4feeeeafed8e44396bdc18df1915e84ebf7ad67b1389735c50b2",
+      "bytes": 165341
+    },
+    {
+      "path": "Textures\\LavaLump.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "60fe3fe1938e3452384e0dc25b390825e58ec8b9957d4b713cd3592c4d074212",
+      "bytes": 2046
+    },
+    {
+      "path": "Textures\\LavaLump2.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "b0d2072874a1973a764f62e8895e42c52542c25d9c480d68c9224c0aacf59489",
+      "bytes": 3110
+    },
+    {
+      "path": "Textures\\lensflare1A.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "465162610e94a7200d75058180ba9bb7252af93a076cafa2bc874335a4392c49",
+      "bytes": 3222
+    },
+    {
+      "path": "Textures\\lensflare1Ax.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bc56c8deaab3c5f4de292eb9eaa022e6dffa25aa8824c6ba220463ff20f72d13",
+      "bytes": 3066
+    },
+    {
+      "path": "Textures\\LightningBall.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5c5598e31a3df29691e736c2966f4f581f9b9ff3f1c547c7a5e0c26d6ca351f7",
+      "bytes": 6316
+    },
+    {
+      "path": "Textures\\Lightnings\\Lightning.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "671549a9993e188ab63c735fddb75ea4a5825da5fdb23bea47c5f0791da52909",
+      "bytes": 14742
+    },
+    {
+      "path": "Textures\\Lightnings\\Lightning02.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "a1557c6cc4c975b72cef266c9e0f27069bcf6735420f4eabffc4c1b79ee46088",
+      "bytes": 35880
+    },
+    {
+      "path": "Textures\\Lightnings\\LightningRed.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "2b64d1829218c640a85108ee8655128cf249303b944903cd4b4b03b64a73ada3",
+      "bytes": 14347
+    },
+    {
+      "path": "Textures\\MortarTeam.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "034e289892ceeb179c459b35ec0357a04b9a2fedc77a2ff230340755310a5e92",
+      "bytes": 89450
+    },
+    {
+      "path": "Textures\\MountainGiant.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "012c01838d6983f95c16697497e38629594338bfd545bb40ece1c86bd3b2e470",
+      "bytes": 92262
+    },
+    {
+      "path": "Textures\\Nerubian.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b63e3c2169ff7d51d49c807bde5b5fc37452833d0b32f5b830a361d61cc02063",
+      "bytes": 84481
+    },
+    {
+      "path": "Textures\\NewZigguratscarycreepytex.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f5dc912645e03d9e123a2a75509f973a315abd457108622b891a7e285501c51d",
+      "bytes": 96237
+    },
+    {
+      "path": "Textures\\ObsidianStatue.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "13241ffbbfa0e6c72d6389f47da841185c1c4a6fd645205626b82425291fb41f",
+      "bytes": 46926
+    },
+    {
+      "path": "Textures\\OrcBloodTailParticle.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "13746a7a1e429629652642926bb50cc8f712108c3d964d44b25ed51a99d4e78f",
+      "bytes": 15693
+    },
+    {
+      "path": "Textures\\Purple_Glow.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "85281ecf3c941fce27f6c5bd4638886aef4c2d7e32b9483b7fb5e6d8ae44f442",
+      "bytes": 2002
+    },
+    {
+      "path": "Textures\\Purple_Glow_Dim.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "68d2aa152ce0896f6376a2d799673d8d3b5cb2182d70c1df013a398d02d057be",
+      "bytes": 1913
+    },
+    {
+      "path": "Textures\\Purple_Star.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "cfe1340fe5ef7588d9dd0e03be495d63bec5fc0b3ac65e8d7b7cf3ff8331e606",
+      "bytes": 3854
+    },
+    {
+      "path": "Textures\\rainTail.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "77ccc03ef285192e0d306f0c297eaf24034ee3ad12b2c05b3b077f4c28f2a802",
+      "bytes": 2586
+    },
+    {
+      "path": "Textures\\Razormane.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "04862302310d30c34fcbfe8a391818ea2108b5475f786bfe83d65bd3aea8f495",
+      "bytes": 89326
+    },
+    {
+      "path": "Textures\\Red_Glow1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "529746fb543fa6e9ac9250bb9b89a7dd11f5fbd66cee37016690c23175ea9294",
+      "bytes": 1976
+    },
+    {
+      "path": "Textures\\Red_Glow3.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b05e048d80e56f51cd4741ce4c041b02bdc1fe8fd2eaf8f0aa8bd1d44683b64c",
+      "bytes": 1943
+    },
+    {
+      "path": "Textures\\Red_star2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "02a845639f7dfb8ae53b3498d84ba15acb273d3165bf1701d03f2bdc10ee9710",
+      "bytes": 4301
+    },
+    {
+      "path": "Textures\\Red_star3.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2ca1787ccab6eab90c8f665bd23aac6e2194b828426a9be701d7f7dc43572993",
+      "bytes": 3723
+    },
+    {
+      "path": "Textures\\RibbonBlur1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4dcf7d2d6468f765277f84a7cfb1df4eb5995e6feb5e5ff43a6ed199841d96e8",
+      "bytes": 3802
+    },
+    {
+      "path": "Textures\\RibbonBlur1b.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "376478c54679d5ac89754ae308010f46f28bfe7ca385e7c18c2f52a66a6e8130",
+      "bytes": 4018
+    },
+    {
+      "path": "Textures\\RibbonNE1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "130f1a89f565b8eeb8676941b34ba00e8088b83473a2c8c68963d58a2a460ada",
+      "bytes": 3835
+    },
+    {
+      "path": "Textures\\RibbonNE1_blue.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7d4037fd10d8d5806a02f3001199a123cf195e167a843ce804da5bd20af70795",
+      "bytes": 3626
+    },
+    {
+      "path": "Textures\\RibbonNE1_Red2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "393627314d09fe521c8f59a26d2bee083d83f9a5888d63fbb8bb65198c0388da",
+      "bytes": 3284
+    },
+    {
+      "path": "Textures\\RibbonNE1_White.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "080fbfc2799f1364f70c14e4dc869bf124e55b0533b7b3ef039b6c3ddb12b3fc",
+      "bytes": 7792
+    },
+    {
+      "path": "Textures\\RingOFire.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bea724e221fcbc81b275cc545d6c63a4bf4d21635b73d7f013cdd29a86283822",
+      "bytes": 25639
+    },
+    {
+      "path": "Textures\\rock64.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "8459f42285cdcaed1d6ebbf0ddf727dbcf5483402b2435e5358d891033d008a6",
+      "bytes": 7778
+    },
+    {
+      "path": "Textures\\Roman1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "52b63807b97d3db62312d180466b5cc5ef3390ce8d380eed093defbc9b21e993",
+      "bytes": 6901
+    },
+    {
+      "path": "Textures\\Rune1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "418eb077ef78c16c70b78b32178e3a14a7ed2994612d8afe7b7bf6851ed3a9bf",
+      "bytes": 13543
+    },
+    {
+      "path": "Textures\\Sentinel.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "39e25e7c8439b811313303889fe7a1b05c6517f12fe69350095a65f0a69e3038",
+      "bytes": 176433
+    },
+    {
+      "path": "Textures\\Shadow.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "25c09333782be211d1ae36bc27edbf73eada9e5619ff0d3110524220f7320297",
+      "bytes": 2463
+    },
+    {
+      "path": "Textures\\Shark.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "55bc2185b974d9ab33d3473d8a531d1bf993624bb2689bcb553fcfdc8a87f2eb",
+      "bytes": 24597
+    },
+    {
+      "path": "Textures\\Shockwave1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9082810e624b97bbaacd14e9e40e511cd84c19bb46549918c89c1bdcbe2fa7d0",
+      "bytes": 9955
+    },
+    {
+      "path": "Textures\\Shockwave10.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "8e6c572e8077f6246397a68c62e65364502e5faf10e6e773e28240a0b18462be",
+      "bytes": 9889
+    },
+    {
+      "path": "Textures\\Shockwave11.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e3a1777971fd4f3201b6086ad1530d70745dfdfa50a3c464a69e20e07404d871",
+      "bytes": 10677
+    },
+    {
+      "path": "Textures\\Shockwave4.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f614f923978935aef6a49d87e501337edd33bee4de0f6b7891613e123475396d",
+      "bytes": 8140
+    },
+    {
+      "path": "Textures\\Shockwave4white.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "dd78191eae4243c8a6525cfccc6a7ce8d3400f74991dc2af09da93949f3b234f",
+      "bytes": 8870
+    },
+    {
+      "path": "Textures\\Shockwave9.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "5a0f440e7fd1ab4b26dcfec1d0c8b807788da3f01a9fab56bfcf843a4ca469e5",
+      "bytes": 30926
+    },
+    {
+      "path": "Textures\\Shockwave_blue.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f18474c6b6e3b292398c5fcc7d0200fe681aa34f2aa03193e0e41c80430ca610",
+      "bytes": 3845
+    },
+    {
+      "path": "Textures\\Shockwave_Ice1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f9bd15552bc93816cab331de864d6df39b51250dae0da483e4f859a58c52f00b",
+      "bytes": 5104
+    },
+    {
+      "path": "Textures\\ShockwaveWater1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "420c9e802c84cf7708452b92d10400c6716118ee951bc2440ee38c14de5bf21c",
+      "bytes": 12173
+    },
+    {
+      "path": "Textures\\ShockwaveWater1Black.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d85094ed93b66aa5806542b7a24df884740604dfbeb6e3596447d7a6c0ac2348",
+      "bytes": 5678
+    },
+    {
+      "path": "Textures\\Skeleton.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "4971e5ab635c4f638672ff0211636d5a28f7442402337014c9e144687ccb6a7a",
+      "bytes": 72246
+    },
+    {
+      "path": "Textures\\SkeletonArcher.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "50abb3461823873b3b0c99c06a8a11fe512c1323be79c66c4a369949d9fb1232",
+      "bytes": 78306
+    },
+    {
+      "path": "Textures\\snowflake.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c8517658812785d583954ac6b4dba5560ac4a7d1dad0136dd5ec85b13aa18c4e",
+      "bytes": 10800
+    },
+    {
+      "path": "Textures\\Sparkle_Anim.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d958c419510d522d2ff00c034404855b45d9b68d0f2fa878911117e01e80a85e",
+      "bytes": 113205
+    },
+    {
+      "path": "Textures\\star1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9d98700d2ba964008e283a65289deb54b810d260bca052433e584a328811fc8c",
+      "bytes": 6083
+    },
+    {
+      "path": "Textures\\star2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "dc9e079533cddbb19f90d6968ed885e38c613a9769d898749a3e62d3cb349d08",
+      "bytes": 9039
+    },
+    {
+      "path": "Textures\\star2_32.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "58becb3b4a758b2d0dbde44584f78d975b43979fc49ae176c6c2cc748858079f",
+      "bytes": 2568
+    },
+    {
+      "path": "Textures\\star3.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "fb343947b7e42f4e24bab70be9c97479e05d571f23536345733fc330f86fb52c",
+      "bytes": 8368
+    },
+    {
+      "path": "Textures\\star32.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "02a4dea6a2b41334f31d43f86a060e5c5a170775e835d28876d23f51ca56bd09",
+      "bytes": 2402
+    },
+    {
+      "path": "Textures\\star4.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "226e4006f97c3a0e282eff2cd44c0336c541cf2f15e88ecfc3062c19ac6fe51b",
+      "bytes": 7771
+    },
+    {
+      "path": "Textures\\star4_32.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c4c160bf93862e7ad2a74d448b7d65d777e32496e3858755816c6e200b5caebf",
+      "bytes": 1855
+    },
+    {
+      "path": "Textures\\star5tga.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ddb78ebf4f589177fd47753572d38d28e4f83e17558fe8b5861073ba742250e7",
+      "bytes": 4660
+    },
+    {
+      "path": "Textures\\star6.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2880e5192b9302af337f6b76ea9d2be096d2e347056d06e7ee3964a83451cbb0",
+      "bytes": 6713
+    },
+    {
+      "path": "Textures\\Star7b.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5902423893c11a3bcff38e271206ba77b0a85a11ee6d2b0522f3999c18cdc1e0",
+      "bytes": 4044
+    },
+    {
+      "path": "Textures\\Star8.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9e873b349d63091da0fc42041e8b00276c5a914f272257c166c7de0fb1e0b79a",
+      "bytes": 3940
+    },
+    {
+      "path": "Textures\\Star8b.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "fedb1b626d655e44a76148e00e0754153637c9d5de213d11eb848a0a14ee0881",
+      "bytes": 4551
+    },
+    {
+      "path": "Textures\\Star9.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "01c53f21f3a53254af9b56205473b6db138471f1de27f36bc3fd5154e5feb9cf",
+      "bytes": 6412
+    },
+    {
+      "path": "Textures\\Tornado1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "86ede879ad12fa385ffa78cda5c8ff427ab35c7e31207ddf04c791755b400834",
+      "bytes": 20063
+    },
+    {
+      "path": "Textures\\Tornado2b.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "1a54e028877e971d5d2dfefa5901f714715aa5da0292e0fd52f193b0154f8ffc",
+      "bytes": 7407
+    },
+    {
+      "path": "Textures\\Watcher.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b635d99712efab032f4ee68641eeb9454b6a46bb04f1f004f307d5fd774a51bc",
+      "bytes": 101439
+    },
+    {
+      "path": "Textures\\WaterBlobs1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "fb0acad78855abd89efb880a268383a81fce971fd92bd3f5362b5eb8550297a7",
+      "bytes": 4478
+    },
+    {
+      "path": "Textures\\WaterWake2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c550a36397ba37cb69b52728033fbd36b2daa2e7ae95c96968626370910a2706",
+      "bytes": 7762
+    },
+    {
+      "path": "Textures\\WaterWake3.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "02044a723644d7340e285545951d555d5f8295e3809f71032f846c6899cf6828",
+      "bytes": 4652
+    },
+    {
+      "path": "Textures\\Weapon.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a21eb6b1397a6a90e13c28e16924de4f755d662c8f7ed8c907aea1e1be7a2535",
+      "bytes": 5461
+    },
+    {
+      "path": "Textures\\white.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2056b1002ea638acb913427a6d40643041c628adbd788011d11e3b22073f80ca",
+      "bytes": 1368
+    },
+    {
+      "path": "Textures\\Yellow_Glow.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a02958b0cd074fd01f1d83388a964aeaa84f633149dc07dbb5633f51b5f284ba",
+      "bytes": 2265
+    },
+    {
+      "path": "Textures\\Yellow_Glow2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1a72b5e392268349a3eab060b3203f4307ea950b16d02a92aa7c0a4a2cd4eb0a",
+      "bytes": 4134
+    },
+    {
+      "path": "Textures\\Yellow_Glow3.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a1b87bb8c1cd66c4f01e4edc601b81f12b26ba314a37f3fceaba9fea0581b44b",
+      "bytes": 2146
+    },
+    {
+      "path": "Textures\\Yellow_Glow_Dim.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a3ba0717b66a310f1732088b75a27aec55fda1de06a745bcc2877feb9b5033dc",
+      "bytes": 1658
+    },
+    {
+      "path": "Textures\\Yellow_Star.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c65f2035a7af47228da6d16a2320256559dafeccbfb5b195486ad0cbc2905ce2",
+      "bytes": 4582
+    },
+    {
+      "path": "Textures\\Yellow_Star_Dim.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "45d936c52a8e92240851fbfdb0f81444efdacf5656c0588115f93702575659ec",
+      "bytes": 3724
+    },
+    {
+      "path": "Textures\\Zap1.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "6548d1b4b9a550e7432f084e3a4298e7a43258a9a91efe0de680f35556f6310e",
+      "bytes": 19590
+    },
+    {
+      "path": "Textures\\Zap1_Red.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e83dc23440cf013f520aaac16f2ed95fea8ca77c979de3814c2a8eef90e5c1bc",
+      "bytes": 8350
+    },
+    {
+      "path": "Textures\\Zap1b.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f7027e928f9523c35f00f9035b859ff32e00938fb8d0cf0f83cbde73098cad7e",
+      "bytes": 9087
+    },
+    {
+      "path": "UI\\Glues\\SinglePlayer\\NightElf_Exp\\NightElfFemaleEyeGlow1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c7364340c5d649d936e45e3996d434889c8a797b6704cf6be7cec5c667ac230b",
+      "bytes": 2151
+    },
+    {
+      "path": "UI\\Glues\\SinglePlayer\\NightElf_Exp\\Star10_Alpha.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "62dae62bf648745def7f85991dab83f4227b366ba07d4fcdf50500c337ecad6a",
+      "bytes": 2956
+    },
+    {
+      "path": "ui\\Glues\\SinglePlayer\\OrcCampaign3D\\CampaignOrcSash.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "cfee0faf79677514682534d47e6e9e489761cf35b0335da1d93f4c1ae0871a2e",
+      "bytes": 23025
+    },
+    {
+      "path": "units\\Creeps\\ArchnathidGreen\\ArachnathidGreen.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "8b6e37064cfeaae7eda2558de10f4f049c043a9c24d7b5e9f12d1547d1259248",
+      "bytes": 85268
+    },
+    {
+      "path": "Units\\Creeps\\ArchnathidGreen\\ArchnathidGreen.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2dea338457fcbc5db19f1e04cb0467e85e9bed9498f97d319eabd3bc794c96a3",
+      "bytes": 246035
+    },
+    {
+      "path": "units\\Creeps\\Assassin\\Assassin.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "10f1dc5838d2c08a13522f47494e0521fbb6aa62f4989ded64b50488f4988919",
+      "bytes": 82605
+    },
+    {
+      "path": "units\\creeps\\assassin\\assassin.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "816f673398944f3cc031f28d93617b948472cec71f2dcde1b535458496e2a773",
+      "bytes": 101827
+    },
+    {
+      "path": "Units\\Creeps\\BansheeRanger\\BansheeRanger.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2d7e5dde19709b2cdad5e0e9eafa12068320040e6e4867da83d4f3069a57b65c",
+      "bytes": 127373
+    },
+    {
+      "path": "Units\\Creeps\\Beastmaster\\Beastmaster.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "81584858c90327571a53fbf0e74cf9c4fb671477001c49008fc3e429abf59031",
+      "bytes": 185582
+    },
+    {
+      "path": "Units\\Creeps\\BurningArcher\\BurningArcher.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a469fa0a6263df26a26b0a2538c8b01f93738f42318894255b88ad10d9106ff5",
+      "bytes": 91626
+    },
+    {
+      "path": "units\\Creeps\\CentaurKhan\\CentaurKhan.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "fdc3023b47491b3fb13ea2403812b1b51b0ae621f6f2de216c8cbb6ff3c6639e",
+      "bytes": 96078
+    },
+    {
+      "path": "units\\Creeps\\DarkTrollShadowPriest\\DarkTrollShadowPriest.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1138b07ac33e29cf8a5c47a6faf0a3127d0c84b8ebbce3854eb999b1c1e60a3d",
+      "bytes": 88329
+    },
+    {
+      "path": "units\\creeps\\DarkTrollShadowPriest\\DarkTrollShadowPriest.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b27d9d10895b11994e853bf080755d05184766710b350d50ce9cafb8325f884c",
+      "bytes": 51635
+    },
+    {
+      "path": "units\\Creeps\\EarthPandarenBrewmaster\\EarthBrewMaster.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "69e0f686b4d35fef593ba2e088c87353907e33721683640edbb4df16d8d01f11",
+      "bytes": 25967
+    },
+    {
+      "path": "Units\\Creeps\\EarthPandarenBrewmaster\\EarthPandarenBrewmaster.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "8428803527c5691f000a8470fe6aff9ee5e44d8c1f6621fced9affea8d788e5d",
+      "bytes": 198696
+    },
+    {
+      "path": "units\\Creeps\\FacelessOne\\FacelessOne.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5bf5e21df97dc0b16f976a02aee72cee42af360ef3fafa492a5c1637f1ba6af2",
+      "bytes": 80140
+    },
+    {
+      "path": "Units\\Creeps\\FacelessOne\\FacelessOne.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "91762f51bb90f1051a2ffd652c44c94201f1c03da7c77613e63775efddf65f46",
+      "bytes": 92299
+    },
+    {
+      "path": "units\\Creeps\\FirePandarenBrewmaster\\FireBrewMaster.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "dd81071e28e618d6f3daf3ee11724b4296ed34fdd01ca0fbd02cbac62d57c92f",
+      "bytes": 26238
+    },
+    {
+      "path": "Units\\Creeps\\FirePandarenBrewmaster\\FirePandarenBrewmaster.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "be2ba7b0c79bded6add8916adcec14652ce47e647c32f398000f2d3697702e61",
+      "bytes": 197523
+    },
+    {
+      "path": "units\\Creeps\\FirePandarenBrewmaster\\HeroBladeMaster.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0dc27a6ea6070db0a4c332fd8a2df8f121eec58cd5dd0c2d2387ab875dae8724",
+      "bytes": 83867
+    },
+    {
+      "path": "units\\Creeps\\ForestTrollTrapper\\ForestTrollTrapper.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7276d52b57d847a3afceb4976fa3bb169813eae63c95ed5c165f79d42a8428df",
+      "bytes": 80990
+    },
+    {
+      "path": "units\\creeps\\ForestTrollTrapper\\ForestTrollTrapper.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "37ddd04ec640078eb8d42d852fe0ac88c9a8db2e8b8307be5cdfa121e042f6c9",
+      "bytes": 156457
+    },
+    {
+      "path": "units\\Creeps\\FurbolgTracker\\FurbolgTracker.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0ab9f6631b34712086da231818d6d40098ef21ae1c4636033077ae095ea22147",
+      "bytes": 73476
+    },
+    {
+      "path": "units\\creeps\\FurbolgTracker\\FurbolgTracker.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e479bbe8c3689655586a5856fcbcc3465070cbcd899786a6427e41c92a94da02",
+      "bytes": 163610
+    },
+    {
+      "path": "units\\Creeps\\GnollWarden\\GnollWarden.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "69adf20ca6ae5dfe1f4891a0afadc2cc2d287a536b2ef94399f3f4fcd72699af",
+      "bytes": 76603
+    },
+    {
+      "path": "units\\creeps\\GnollWarden\\GnollWarden.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "80177dc8f930559d5ffd34a59761be380a28bc4f99af8c53119499be2190da50",
+      "bytes": 144448
+    },
+    {
+      "path": "units\\Creeps\\GoblinSapper\\GoblinSapper.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a6f78f6a402edee4b5699b7eeffaac31a99a4644afaa6a35e1437ec4b3cea06d",
+      "bytes": 85921
+    },
+    {
+      "path": "units\\creeps\\GoblinSapper\\GoblinSapper.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "689aee54cbce3bfcd4e49b073e4f10f5447878ca0c74c8b75cdcb227d77577a0",
+      "bytes": 157541
+    },
+    {
+      "path": "units\\Creeps\\HeroFlameLord\\Clouds8x8Grey.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "773bef1c2330695c4362dc0768df756533d0ac829f46a075bbc3e5cca7966268",
+      "bytes": 30610
+    },
+    {
+      "path": "Units\\Creeps\\HeroGoblinAlchemist\\HeroGoblinAlchemist.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b6d613cf7e3a079013d551c5c6872d58e8bbd2ed563040ccafe7f8592fa513f7",
+      "bytes": 598649
+    },
+    {
+      "path": "units\\Creeps\\HEROGoblinALCHEMIST\\HeroGoblinAlchemistPurple.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b23297308d27408d9f7602bba2dfa5d0c6da7b58b988e586f371e39fcec2fb10",
+      "bytes": 143681
+    },
+    {
+      "path": "Units\\Creeps\\HeroTinker\\HeroTinker.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0db3a5ff27e2ccf04894aae4796381927e7c36a39637240da1caccbfce8ef0ef",
+      "bytes": 703992
+    },
+    {
+      "path": "units\\Creeps\\HeroTinker\\HeroTinkerTank.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "77fb6c35d17a16bbf3656d67a49bc4b7020b9db3751600ee0195390cb1a9d768",
+      "bytes": 106818
+    },
+    {
+      "path": "units\\Creeps\\IronGolem\\IronGolem.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ce4b0eb5aa103d685433668aafbe197f3aa6b232389496a588e340a4a406a060",
+      "bytes": 110664
+    },
+    {
+      "path": "units\\creeps\\IronGolem\\IronGolem.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b224269ba9bd1a2c00c5c6d1bea4eb9757bda8f8c38b29228d7e0774e8ce6611",
+      "bytes": 133041
+    },
+    {
+      "path": "units\\Creeps\\KoboldGeomancer\\KoboldGeomancer.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "86c575b0b9835570db607f068555622a257cfa25d0b1c9a82d57ec6d8bd70f8e",
+      "bytes": 107630
+    },
+    {
+      "path": "units\\creeps\\KoboldGeomancer\\KoboldGeomancer.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ca5b4f327c6255ab7f99f6818f1cc6fdcba3713d357cd7fdbd83bbd379a8315a",
+      "bytes": 107829
+    },
+    {
+      "path": "units\\Creeps\\LordGarithos\\LordGarithos.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "6cf887ab68b78d718e0c4306dcfabafc20b4ea725a19ca3696abe5a505906850",
+      "bytes": 148221
+    },
+    {
+      "path": "units\\creeps\\LordGarithos\\LordGarithos.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f182190703dacfba2f3ec412b08e7dce618e6118edd98315a790e9308c4db5e3",
+      "bytes": 343462
+    },
+    {
+      "path": "units\\Creeps\\MagnataurBlue\\MagnataurBlue.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "16055f1d90a6d1673bef34bf4c0ad9c4449c2c13a948fd0dd3ff0139198336ac",
+      "bytes": 252859
+    },
+    {
+      "path": "Units\\Creeps\\MagnataurBlue\\MagnataurBlue.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c6b5010e2f89a7e7bbdd9f5530d2df217f51b61fbad15c2418812f78ca1be6d6",
+      "bytes": 316004
+    },
+    {
+      "path": "units\\Creeps\\Medivh\\GenericGlow2_mip1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2fceebeed040e4b5f460725f9d776297cde50e9c6ebad2d2b701f020fee1f9b8",
+      "bytes": 4462
+    },
+    {
+      "path": "units\\Creeps\\Medivh\\Medivh.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e4e01e0c63bbca3aa0fc3dcd9cec13163673770f0370658ae2e711a428e49ac7",
+      "bytes": 78058
+    },
+    {
+      "path": "units\\creeps\\Medivh\\Medivh.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "87955c3e5ede86f316f0eb709108d3d12062b808e16489574b41b0449060d1b1",
+      "bytes": 357005
+    },
+    {
+      "path": "units\\Creeps\\Medivh\\StormCrow.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "68f0aa2ec38df8e64522c0e7bea66f1f1ddaf29b62dc171c571f855418b06ede",
+      "bytes": 35842
+    },
+    {
+      "path": "units\\Creeps\\MurlocNightCrawler\\MurlocNightCrawler.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4024398d80124fb3039001ec9ef81f7678e829fdcac07b7533cf02c35dc44a03",
+      "bytes": 87796
+    },
+    {
+      "path": "units\\Creeps\\NerubianQueen\\NerubianQueen.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "cb1f56601c656a3bde09b5957a349afc0e747996b3a279ac7ee586c70b793ea4",
+      "bytes": 80942
+    },
+    {
+      "path": "units\\creeps\\NerubianQueen\\NerubianQueen.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5373cd40100b739e2d33dc7127b5e860eef5fd46d28a5ecc385957d60c388c5d",
+      "bytes": 99522
+    },
+    {
+      "path": "Units\\Creeps\\OgreMagi\\OgreMagi.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0a74aa4ba59ed21dedffdeb440627d00fb49747df927f101c21e27299efb9f7c",
+      "bytes": 148747
+    },
+    {
+      "path": "units\\Creeps\\PandarenBrewmaster\\PandarenBrewMaster.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "29cd88e599cea6b32e2724555c7bf06cd3ea52434aae859a2d4791bf84e3b56f",
+      "bytes": 65449
+    },
+    {
+      "path": "Units\\Creeps\\PandarenBrewmaster\\PandarenBrewmaster.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1851f8306c7e1ddb83c7e820b144a5aa3d35d11ef2ce74ea5e111609d4a70169",
+      "bytes": 231474
+    },
+    {
+      "path": "units\\creeps\\RazorMane\\RazorMane.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "79e0f63b5ab326e87fce4f4deac93dca00ebbed9474d7a581b00ab1fe2a5b16f",
+      "bytes": 280905
+    },
+    {
+      "path": "units\\Creeps\\Revenant\\BlueWaves.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5abaca5ff36052cfd1202f8a607330d33abdbe46778f739513e989e3465cb706",
+      "bytes": 4029
+    },
+    {
+      "path": "units\\Creeps\\Revenant\\Revenant.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "555bfb073b763c6e09c91e300f3d314c0f8879ce6b64bd9ea213f41b5f1d1152",
+      "bytes": 79018
+    },
+    {
+      "path": "units\\creeps\\Revenant\\Revenant.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f37ddda78a1724c13eb51ef31a67c453d6921313e573c5c8d3cdaee65a9a8ed1",
+      "bytes": 107679
+    },
+    {
+      "path": "units\\Creeps\\SeaElemental\\Coral.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a933f4691a8bb8bb789eaabc3d2f6a8e746e03334d78d005a02e41dfe35505a1",
+      "bytes": 22919
+    },
+    {
+      "path": "units\\Creeps\\SeaElemental\\Lords0000.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9f4f50f24a65de98c41b2c0051ebb07be540ab6ee94e9a62ac6f07523edc57c4",
+      "bytes": 5027
+    },
+    {
+      "path": "units\\Creeps\\SeaElemental\\Lords0001.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5d74f5f50a31e18b2e7efea725d0d7af127b999219017c5c3cca557a17df23f8",
+      "bytes": 4566
+    },
+    {
+      "path": "units\\Creeps\\SeaElemental\\Lords0002.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f67313b8e511aa52a3d6a89e983f711a60d770d82fb1c66817651579f7461648",
+      "bytes": 4723
+    },
+    {
+      "path": "units\\Creeps\\SeaElemental\\Lords0003.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "3b0463dd968637d6c86d1899dbab3ee6720b1006922909d2ecbb7e620bfd55c1",
+      "bytes": 4447
+    },
+    {
+      "path": "units\\Creeps\\SeaElemental\\Lords0004.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "58abe3d0d9c872dbe71e57b0dbe83cb7012c1817dccd12acd2448d53e1e9c093",
+      "bytes": 4816
+    },
+    {
+      "path": "units\\Creeps\\SeaElemental\\Lords0005.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "38e627d8ead29a527b2171de3762b64421c2986a98f014a3ecc879887e9ea437",
+      "bytes": 4560
+    },
+    {
+      "path": "units\\Creeps\\SeaElemental\\Lords0006.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "31e5b8d6797e16a2cdb1613726135286057ccb0e88c5d658269ba8072630be33",
+      "bytes": 5016
+    },
+    {
+      "path": "units\\Creeps\\SeaElemental\\Lords0007.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d4e1830362f9a3d63fd9681a62f16d72e67ec8ac8151e9450b9f21a801c2ddc0",
+      "bytes": 4659
+    },
+    {
+      "path": "Units\\Creeps\\SeaElemental\\SeaElemental.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f5e73b9388a8dc27a139c1fd045207c83b96dc04e569024f089944a597107390",
+      "bytes": 91789
+    },
+    {
+      "path": "units\\Creeps\\SeaGiantGreen\\SeaGiantGreen.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b38ff7c96d078a0304c250cd52e65079a0a67b84ad5ff1b5cab2535e3dea9bc5",
+      "bytes": 68095
+    },
+    {
+      "path": "Units\\Creeps\\SeaGiantGreen\\SeaGiantGreen.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4ca3d02f24b35f0312131f27301a8e00e160995b177f82115c76cdc43a1a44bd",
+      "bytes": 183538
+    },
+    {
+      "path": "units\\Creeps\\SpiderBlack\\SpiderBlack.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f01b53990a5c9b55dc2896ff4446552b8ab2910142929f6f3470a0c427fb00f6",
+      "bytes": 13944
+    },
+    {
+      "path": "units\\creeps\\SpiderBlack\\SpiderBlack.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "32573439e8afba553fab96fe1c483220925b1a6c403b25e421bc5ad1733824be",
+      "bytes": 150147
+    },
+    {
+      "path": "units\\Creeps\\StormPandarenBrewmaster\\StormBrewMaster.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f090627f26256168f745028163349acb09e1a78481cfcddb588d21e82f86112e",
+      "bytes": 26553
+    },
+    {
+      "path": "Units\\Creeps\\StormPandarenBrewmaster\\StormPandarenBrewmaster.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9b4fd003332821823cbd4fbb7db97c8a1eadb08b12e5b658252b79fe64b17852",
+      "bytes": 199454
+    },
+    {
+      "path": "Units\\Creeps\\SylvanusWindrunner\\SylvanusWindrunner.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "acfb678e1950d4fac1501a6cbe854ef6e32ae10e738e5a23c7adc01b0876ff6b",
+      "bytes": 81734
+    },
+    {
+      "path": "units\\creeps\\SylvanusWindrunner\\SylvanusWindrunner.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bafc1e9fd695ac311bb09f2dae2c2e8d2f7e7b9781e2a42c00fa056d545dc4e8",
+      "bytes": 150776
+    },
+    {
+      "path": "Units\\Creeps\\tuskarLord\\tuskarLord.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "aa2e90a04650098fdc6ba086ebc3deaf28b0d07d166733a94b4e2a09e40375f1",
+      "bytes": 100013
+    },
+    {
+      "path": "units\\Creeps\\tuskarLord\\TuskarrBlack.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "22801aa047b7161f36f9c7f0c3cdafd84f67e8240fad425860f7e5ef6dec4b72",
+      "bytes": 81569
+    },
+    {
+      "path": "units\\Creeps\\VoidWalker\\Shade.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9043158c33fac7e43a8676f5d94385037c5782758f046aaa4d23086a690605e4",
+      "bytes": 18659
+    },
+    {
+      "path": "units\\Creeps\\VoidWalker\\Voidwalker.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bdd279b7f035d8c9a24242bb47fab7b10ff376d008ce5b20434b9f63dcad1c00",
+      "bytes": 20724
+    },
+    {
+      "path": "units\\Creeps\\WindSerpent\\Dragonhawk.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ed1f0457818741cb54cc7e07f6abb820c1f3cea7af361af42a7c4e82b17e20b5",
+      "bytes": 183711
+    },
+    {
+      "path": "units\\creeps\\WindSerpent\\WindSerpent.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4c18f06317ca0c36044732a1bbdf6c26cb46fa4cde9d95690bc8b8753089b209",
+      "bytes": 132205
+    },
+    {
+      "path": "units\\Creeps\\Zombie\\ZombieA.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "04c0a20ec621c0fde3f8fdd05541ea215eb94449e7f1897dd121edc308b2fc5f",
+      "bytes": 70030
+    },
+    {
+      "path": "units\\Critters\\Hydralisk\\Hlisk.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c59d02bdb97a82c512d43243237b102bc082608ea23f523d9364b1e14e2329cd",
+      "bytes": 69754
+    },
+    {
+      "path": "units\\demon\\ChaosHellscream\\ChaosHellscream.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d73689284c14decff3e5c16419243891ba0308dfe78dff35e53e72e30c262336",
+      "bytes": 157019
+    },
+    {
+      "path": "units\\Demon\\ChaosWarlock\\ChaosWarlock.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5cce555078ece32d9dcf1ba463be04dc0434e1d23c32dcfc200fe8f9f524c5a9",
+      "bytes": 87805
+    },
+    {
+      "path": "units\\demon\\ChaosWarlock\\ChaosWarlock.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "4e7483e3b65d27ed65d54a7c27dbbaff2cb4288ac524d1b2f197612e42e42951",
+      "bytes": 97020
+    },
+    {
+      "path": "units\\Demon\\ChaosWarlord\\ChaosWarlord.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9b17e5239175230cd1f05d51c34527ca6bfcab74edc85e9d3d52ec7285f22119",
+      "bytes": 100677
+    },
+    {
+      "path": "units\\demon\\ChaosWarlord\\ChaosWarlord.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "193e5939112980d3c917c91c223517d1ac547087a4016fed6a42193acb9643df",
+      "bytes": 179339
+    },
+    {
+      "path": "units\\Demon\\ChaosWarlord\\Dust1_A.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "77287469512a67f387ab50c4d89fa51c3c17e9405268690f2df54991f9804460",
+      "bytes": 6770
+    },
+    {
+      "path": "units\\Demon\\DemonessBlue\\DemonessBlue.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9ff9b96e7e46e070bb6cb3a0bd5bcaa51d97ac5381640f3a4f453ff997abc652",
+      "bytes": 67473
+    },
+    {
+      "path": "units\\demon\\DemonessBlue\\DemonessBlue.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2f7badb19da47223239aa29aba2478ece2a97ffaf05048d1c1b72fd755ccd301",
+      "bytes": 132998
+    },
+    {
+      "path": "Units\\Demon\\DoomGuard\\Doomgaurd.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0f1eb56a495fc31344961e4d78283b8b25f947a5d0a6f868acd3b7736cd6ef12",
+      "bytes": 94480
+    },
+    {
+      "path": "units\\demon\\DoomGuard\\DoomGuard.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "cf563c57c1b90957fe584ac5a22800a787804109f50b36414209f526842c7dde",
+      "bytes": 313044
+    },
+    {
+      "path": "units\\demon\\FelgaurdBlue\\FelgaurdBlue.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "16a277b2e2ad98cd76192bd6181b5823141e3a9a123458689aea134c76e1c733",
+      "bytes": 94091
+    },
+    {
+      "path": "units\\Demon\\FelgaurdBlue\\FelGuardBlue.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "290dc5effb3251ef1a1b7169bdf6aac843ec8bd19e8e6abc152bce2c3483f777",
+      "bytes": 107456
+    },
+    {
+      "path": "units\\Demon\\HeroChaosBladeMaster\\HeroChaosBladeMaster.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d2cb6618f4c36d077dac2510cf1521c737d32c084f2cb58ec67e868a53cc5f75",
+      "bytes": 85035
+    },
+    {
+      "path": "units\\Demon\\HeroPitLord\\HeroPitlord.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c82134f6a2ea2b2b72d469287fa3b4ebc3e2a55a07d2786223a918fbb8c81558",
+      "bytes": 164719
+    },
+    {
+      "path": "units\\demon\\HeroPitLord\\HeroPitLord.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c24ec51c0401cff87717758d8ea62360b38a15729b03374e1e16d168d271470a",
+      "bytes": 447910
+    },
+    {
+      "path": "units\\Demon\\HeroPitLord\\pixies1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "aa3472827a2ab2e84b126abd03838463736f4e44aa3ac19c8135195cc8db89f7",
+      "bytes": 7676
+    },
+    {
+      "path": "units\\demon\\Kiljaeden\\Kiljaeden.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7a0e90d19f7336224df63f522e9e006da77a54e0f51cbeaeb503f79b4a4a7658",
+      "bytes": 153518
+    },
+    {
+      "path": "units\\Demon\\Warlock\\Archemonde.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f136c84610b7b0a06af6d3c98df137ba71589266c1d06a76cfadd2ed67c52a64",
+      "bytes": 86767
+    },
+    {
+      "path": "units\\demon\\Warlock\\Warlock.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "88ff1805bab22eb6d3098dbf2c120c26fb1a6f7ef65678032a7102d402d03804",
+      "bytes": 147348
+    },
+    {
+      "path": "units\\human\\Arthas\\Arthas.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "33ae5a8a784622aa5b86145f5c8fd67b907613a2f9fb7c7d137b6f32aa933572",
+      "bytes": 303935
+    },
+    {
+      "path": "units\\human\\BloodElfSpellThief\\BloodElfSpellThief.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1ed6c888b5870d1bff0000a28dd038aba67ff9bff969cd0718976303312b57a5",
+      "bytes": 211560
+    },
+    {
+      "path": "units\\Human\\Gyrocopter\\CopterBladeBlur.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "3d92dcfdd202ba63b93f75319dedfa476af24ffe5575cc9f702dee1a75b99129",
+      "bytes": 2701
+    },
+    {
+      "path": "units\\human\\Gyrocopter\\Gyrocopter_V1.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "39d1d5e76ce7740f68c28ceabc11ecf74ae0a546ca6164f8b5a54aa9f34d54c3",
+      "bytes": 57766
+    },
+    {
+      "path": "units\\Human\\HeroArchMage\\HeroArchmage.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5f703a1150912615ef0fcd9f4543acf55c87c3a2755a6306830244144c1c66eb",
+      "bytes": 144544
+    },
+    {
+      "path": "units\\human\\HeroArchMage\\HeroArchMage.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "693d6a438cbe7620227e4bf1fb4b772cb956038d72efadeb025593f2b530baea",
+      "bytes": 182613
+    },
+    {
+      "path": "units\\human\\HeroBloodElf\\HeroBloodElf.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0b4179731e75602a6f58099cd892adabf6fb7c4ab6f4341c5c89a7b36ac2f708",
+      "bytes": 392201
+    },
+    {
+      "path": "units\\human\\HeroMountainKing\\HeroMountainKing.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e454b8cfc7e80cf795dd0b55b34a7676c63e77f4fbd4f516158a949a275cfb63",
+      "bytes": 285253
+    },
+    {
+      "path": "units\\Human\\HeroMountainKing\\heromountainkingAvatar.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "79f2105253af54284083440194d50e97d4981eef26e3d75322fc5145b94c1935",
+      "bytes": 94373
+    },
+    {
+      "path": "units\\Human\\Jaina\\Jaina.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1168f4fda4348808b97f7744ce74c381568cac8717d7ed9b35a24f6ed792584b",
+      "bytes": 69260
+    },
+    {
+      "path": "units\\human\\Jaina\\Jaina.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "83432819c000648a327d899dc3b1e7688393f7356e362b02fac90dee5b73d211",
+      "bytes": 155949
+    },
+    {
+      "path": "units\\Human\\Phoenix\\Egg1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "6552120d77a2e3a71d8fa9d1f996aa32965ec3fbc1c5eafe4f7d2e4ce78f6b66",
+      "bytes": 5562
+    },
+    {
+      "path": "units\\human\\phoenix\\phoenix.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1b8241c8af7af53492d1a96acef1a86a2c378e0dbeb5e20d1c731fbeed009a07",
+      "bytes": 120268
+    },
+    {
+      "path": "units\\Human\\Phoenix\\Phoenix2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b1a6bd8cd04bef1ae5ce20de1bbe89c9f38eadf61762b472bee5d1e34784e11d",
+      "bytes": 28978
+    },
+    {
+      "path": "units\\Human\\Phoenix\\RibbonNE1_Red.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "415fe9bf99a531673b50e47d17e9b1c72e1c912280dc2a3070f64aa2b256c2da",
+      "bytes": 3102
+    },
+    {
+      "path": "units\\Human\\Phoenix\\TeleportTarget.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "3086a7e8faf5c0a72566cca7be8996dfc7dea724511c2575c51e621a5eedccff",
+      "bytes": 46380
+    },
+    {
+      "path": "Units\\Human\\Priest\\Priest_V1.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bbcc82e0d2afe88b8e5fe914151fbbc3f030d938f2c37963dbfe55160922990d",
+      "bytes": 96974
+    },
+    {
+      "path": "units\\Human\\Rifleman\\Rifleman.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d7b779b18b44489487ddc5d20a533a1ef88c0f0458305103465651fa48622c53",
+      "bytes": 70166
+    },
+    {
+      "path": "units\\human\\Rifleman\\Rifleman.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f08bbf59f57b4fce8ac1554a74ce03afd25d3de84eb7838bb9e7af5fa9e2b2d1",
+      "bytes": 121245
+    },
+    {
+      "path": "units\\human\\Sorceress\\Sorceress.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "6607749eab891fa5eed87a1966f9facea1be9d8458dc569035944bb41501465a",
+      "bytes": 92258
+    },
+    {
+      "path": "units\\Human\\TheCaptain\\TheCaptain.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "645142808080b1fc3453156396a0f84dfb4e5de7835b902ca033ea4b03011d20",
+      "bytes": 93516
+    },
+    {
+      "path": "units\\human\\TheCaptain\\TheCaptain.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2e5407185b20f32c77b8ab1e9faba8bf0388fb6d380ea725937d7efe164d2d0b",
+      "bytes": 104898
+    },
+    {
+      "path": "units\\naga\\LadyVashj\\LadyVashj.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "8be54c5808d184d903b5fccea684fb82bd8cf42ba6615780a95a67cc751c6447",
+      "bytes": 195769
+    },
+    {
+      "path": "units\\Naga\\NagaRoyalGuard\\NagaRoyalGuard.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "12c3a2006d37f37ee5271261fee8b3d1797094594d6a2513ac02bc333886bc87",
+      "bytes": 84932
+    },
+    {
+      "path": "units\\Naga\\NagaSiren\\NagaSiren.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "70ef2416999598c832cdc98c96e43a29e42f1cb83795201cb9a255e391ebe31b",
+      "bytes": 81237
+    },
+    {
+      "path": "Units\\Naga\\NagaSiren\\NagaSiren.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e4fb74218847fef9e18c2fe2118d67329e83e86f0670723a5a2b3489cd99b904",
+      "bytes": 172453
+    },
+    {
+      "path": "units\\Naga\\WindSerpent\\WindSerpent.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "a950b19998fd660302293ab4f0d62eca1ec132ba8190c8f72e852d1ae9934428",
+      "bytes": 63862
+    },
+    {
+      "path": "units\\nightelf\\Chimaera\\Chimaera.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "13c5a1228c3699783935fd1b7aa8a8a958b8b310186b726834d5b86a77db3835",
+      "bytes": 118217
+    },
+    {
+      "path": "units\\NightElf\\Chimaera\\Chimera.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9b9f292daf6085ecfb3634ee434969dd19eff2762d17ad1778bd96ce45959363",
+      "bytes": 83571
+    },
+    {
+      "path": "units\\NightElf\\DruidOfTheClaw\\Bear.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "3180cf5c2de57cdc1a9c031700bd18b660d254f90d1f7ae3149697773c0ea4ea",
+      "bytes": 81663
+    },
+    {
+      "path": "units\\NightElf\\DruidOfTheClaw\\Druidoftheclaw.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7d72540600969deaf557ed34228bd0c5b27f1164a4d6813b15ba17e0ff842d0b",
+      "bytes": 92613
+    },
+    {
+      "path": "units\\nightelf\\DruidoftheClaw\\DruidoftheClaw.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c98715386e42adb3ddf8512fb51d2168c280b1feefcdfb2221dcd37a11128c93",
+      "bytes": 283868
+    },
+    {
+      "path": "units\\NightElf\\DruidOfTheClaw\\Tj_leaf.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "6078c54c94fe7a7a2b5a3492b65bbf5136229abff4893ecca148387de72e6396",
+      "bytes": 3192
+    },
+    {
+      "path": "units\\NightElf\\Dryad\\Dryad.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "de65588d658ef7e8050ff555a1f39a255b01ce16b2616e521178079efe7a1c1c",
+      "bytes": 102443
+    },
+    {
+      "path": "units\\nightelf\\Dryad\\Dryad.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bff7d16338d190eb2b85b235d41ca6b943fc4729ba38e9cbd98e0a181ee95e75",
+      "bytes": 178653
+    },
+    {
+      "path": "units\\NightElf\\EvilIllidan\\Clouds8x8FadeWhite.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c8f7ed83e2e0f68005e88a1ce327e4ca4f84ad728cf36febe26aee4c6cf725f2",
+      "bytes": 23131
+    },
+    {
+      "path": "units\\nightelf\\EvilIllidan\\IllidanEvil.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c66bbbeea42f5bbfc1de869daec736d50ce24bfb1e5ebf911861919aeee977b5",
+      "bytes": 449429
+    },
+    {
+      "path": "units\\NightElf\\EvilIllidan\\Shadow.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "25c09333782be211d1ae36bc27edbf73eada9e5619ff0d3110524220f7320297",
+      "bytes": 2463
+    },
+    {
+      "path": "units\\NightElf\\FaerieDragon\\FaerieDragon.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a448eaef6797be578c1569c7b585f1f186ec8d2ad1e7fefde8ea566923050ca1",
+      "bytes": 85853
+    },
+    {
+      "path": "units\\nightelf\\FaerieDragon\\FaerieDragon.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ec22cf6086b096990ed7ef0c0a4c25540400fe370ce8b8dbc625ca9d332b31ed",
+      "bytes": 90025
+    },
+    {
+      "path": "units\\nightelf\\HeroDemonHunter\\HeroDemonHunter.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "83a5c1538397b5acbdfe126ac035a49952a53aa31841b97e6d74e07aabf731cb",
+      "bytes": 388065
+    },
+    {
+      "path": "units\\nightelf\\HeroKeeperoftheGrove\\HeroKeeperoftheGrove.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "083265d4d7e0edc3f576f142ea9860d9ab9fcd6bc4354fafa6d610f734401894",
+      "bytes": 394390
+    },
+    {
+      "path": "units\\nightelf\\HeroMoonPriestess\\HeroMoonPriestess.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "49c6363736dcf60e9f191811178304cbb613d164abecb9f96df618550c96391d",
+      "bytes": 115813
+    },
+    {
+      "path": "units\\NightElf\\HeroMoonPriestess\\PriestessOfTheMoon.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "018a1381225ead0fd8f15cde892d4497b18c7e21f4933230208d9fe12788433d",
+      "bytes": 104795
+    },
+    {
+      "path": "units\\nightelf\\herowarden\\herowarden.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "69c87538a861c541329f35877c2c56b0fb54f6434bed63d7176fd6e1f5e5079c",
+      "bytes": 193784
+    },
+    {
+      "path": "units\\nightelf\\Huntress\\Huntress.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "eaf5e4ee77a8a1aceed1706443471288a27df060caacb40569bdd1c8a7df4118",
+      "bytes": 180754
+    },
+    {
+      "path": "units\\NightElf\\MalFurion\\Mal'Furion.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c406e43fbf2bd6953f791323666b48e92052d621e5217d64771bb67c36f2f67d",
+      "bytes": 90867
+    },
+    {
+      "path": "units\\nightelf\\MalFurion\\MalFurionNoStag.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1b2f3263ff504b1a65145bccacd3861e97da942bdd93e27e2e776bcef022c614",
+      "bytes": 259998
+    },
+    {
+      "path": "units\\NightElf\\SpiritOfVengeance\\Black128.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a13ed5ece88d553f6b7b24ec6c8713f3f47e8c13e0368e6f6ef45a9f74bd0c4c",
+      "bytes": 2313
+    },
+    {
+      "path": "units\\nightelf\\SpiritOfVengeance\\SpiritOfVengeance.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2b4ca2645507f97b5ea8d7a5b2da655210ee89e1fd090550abe2d53a814f8a43",
+      "bytes": 138566
+    },
+    {
+      "path": "units\\NightElf\\Vengeance\\LightningBallRed.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e920dd1c73d05e456dbc24f7402b7a36d3194011efcbc862df8e6fedb7addc69",
+      "bytes": 6046
+    },
+    {
+      "path": "units\\nightelf\\Vengeance\\Vengeance.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "116afe0f28c1a8cc9f295d056648566b208ecf32c0821e25bd787b4927ddc5e9",
+      "bytes": 89360
+    },
+    {
+      "path": "units\\nightelf\\Wisp\\Wisp.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "02ca5bf4e00da28bbda5a5e5c7919b46747fc13e7ca033e66c86b0d68acca945",
+      "bytes": 32974
+    },
+    {
+      "path": "units\\orc\\BatTroll\\BatTroll.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "487ea1448bced428b6a78e38be5af1340a05812371915d4ac472d9c07f71e99d",
+      "bytes": 215123
+    },
+    {
+      "path": "units\\orc\\HeadHunter\\HeadHunter.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2321f285e5f398f5861ea3a43531721ff29606797cb778747f6a4030a2ca1749",
+      "bytes": 145746
+    },
+    {
+      "path": "units\\Orc\\HeadHunter\\OrcBloodTailParticle0.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7e381ce866f7487d8378bdf80f55b80e54238f2a9242c7951c0ee477244164cd",
+      "bytes": 5686
+    },
+    {
+      "path": "units\\Orc\\HeadHunter\\OrcBloodTailParticle1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "8bcc63e2d04ec0e4e7e761862f94af2b2c747d4b164165963e8a54f762e3e5ce",
+      "bytes": 4218
+    },
+    {
+      "path": "units\\Orc\\HeadHunter\\OrcBloodTailParticle2.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b2a22fd40d58fcd54384809a2aa69708ad5bfca1b824a04d87ad6aee7cf3cdfa",
+      "bytes": 6173
+    },
+    {
+      "path": "units\\Orc\\HeadHunter\\OrcBloodTailParticle3.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "dd4c8089dcc950b3163db7d8572008eb9e78b6e3d34e015313b237eabe310368",
+      "bytes": 4084
+    },
+    {
+      "path": "units\\orc\\hellscream\\hellscream.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "00d8a8e3c049245fe60e429802c145d5f538eb2999f642f51026dff12ed24854",
+      "bytes": 24594
+    },
+    {
+      "path": "units\\orc\\Hellscream\\Hellscream.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "4a38c7105f27fedf46907c8bfb32a2c31ff6882065dbd913606dcdce097bad04",
+      "bytes": 67315
+    },
+    {
+      "path": "units\\Orc\\HeroFarseer\\HeroFarseer.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "2613ac74f6a4455b5032f951b89462e3ca1a4c9c314e1651af6d7ba184216ef3",
+      "bytes": 75393
+    },
+    {
+      "path": "units\\orc\\HeroFarSeer\\HeroFarSeer.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0bf7835ff83342689702f71ec35dfb6fa0fcb4e71f4215bfae11d0b8b4120097",
+      "bytes": 133824
+    },
+    {
+      "path": "units\\orc\\HeroShadowHunter\\HeroShadowHunter.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7801391df26ec8c5869af329b8597c9573fb5008d2839351bb70a58496aab5b0",
+      "bytes": 251139
+    },
+    {
+      "path": "units\\Orc\\HeroTaurenChieftain\\HeroTaurenChieftain.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "642f5c6c539c4bd9d877e30f65b603d3747e25de2f62c18a5416a4b641f88be3",
+      "bytes": 189691
+    },
+    {
+      "path": "units\\orc\\HeroTaurenChieftain\\HeroTaurenChieftain.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0b069f71f5a164634c238ad6cbc5f4c0681c050a61f34181ebc937aba0630495",
+      "bytes": 364582
+    },
+    {
+      "path": "Units\\Orc\\IcyGhost\\BlueSqGlow.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "29f2c8384bd8c42f45dc5181f1e986142f178acc33d41017000a969292a7ff29",
+      "bytes": 5621
+    },
+    {
+      "path": "Units\\Orc\\IcyGhost\\hand.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "d63d74fc3a694d6006fc33522fc704af5101f6cc08cc37dc275b052d32fef3b5",
+      "bytes": 5889
+    },
+    {
+      "path": "Units\\Orc\\IcyGhost\\ice.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "ea05665f0412894817593ac47f793ac9af21ed23b457bc2f344c7f70664fa152",
+      "bytes": 205451
+    },
+    {
+      "path": "units\\Orc\\OrcWarlockGuldan\\OrcWarlockGuldan.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "08fb3768353e6f285eb971daf3d118f64394ca7410ff08b6f533b8f104d36e33",
+      "bytes": 85198
+    },
+    {
+      "path": "units\\orc\\OrcWarlockGuldan\\OrcWarlockGuldan.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e8bdc0e059763fe9d1b964eb75111c17e3100d1c9e784fef103c2a4eb49f60e6",
+      "bytes": 102837
+    },
+    {
+      "path": "units\\Orc\\Shaman\\Shaman.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d2c7b503802336d79bf043747a1bb123f52a9d67828f7487273b5a041a782ba5",
+      "bytes": 102364
+    },
+    {
+      "path": "units\\orc\\Shaman\\Shaman.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "104c028b035aed52668d42d58fca13cf8d1ecf12a347a4c747ae57bec8e42990",
+      "bytes": 191486
+    },
+    {
+      "path": "units\\orc\\spiritwalker\\spiritwalker.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "d909d5af86205370b05ac440ec4fe88c6c6b023f2c0313db4e4447a6d2182003",
+      "bytes": 143532
+    },
+    {
+      "path": "units\\Orc\\SpiritWalker\\TaurenSpiritWalker.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "ec35da4695ae729d3f5063e28599e70ffa503665c1c5574a18a778154f6cf9aa",
+      "bytes": 178194
+    },
+    {
+      "path": "units\\orc\\SpiritWyvern\\SpiritWyvern.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "eccf36258e5b9af17b4f6024f3ca410a01cfb2afd5bd37e38134ced693214e3f",
+      "bytes": 133972
+    },
+    {
+      "path": "units\\Orc\\SpiritWyvern\\WyvernRider.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1a20dac787044f7da2b5116f533c734a801437e130e6d7fee656d18f97bf928e",
+      "bytes": 183658
+    },
+    {
+      "path": "units\\Orc\\Tauren\\Minotaur.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "589048023c7853b9ff9a0ed602c9e124218d50bf35bb2f095f5680d3199e9314",
+      "bytes": 87611
+    },
+    {
+      "path": "units\\orc\\Tauren\\Tauren.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "eae59ad20c07472149cfa9eb4490dcd232b67d41e97762737f6879d3aef47deb",
+      "bytes": 212765
+    },
+    {
+      "path": "units\\Orc\\Thrall\\Thrall.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "5dfd51293a10f5839744c8de18c23aa615e6290d6712ff2f4897e1c0c96effd2",
+      "bytes": 141300
+    },
+    {
+      "path": "units\\orc\\Thrall\\Thrall.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "b345a74492f213fa12d6574e9bc115ab7b0b7546cd27a7ba64b0076a40e7ee17",
+      "bytes": 166786
+    },
+    {
+      "path": "units\\Orc\\WitchDoctor\\WitchDoctor.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "99acc2c481fc98a95c00f71a986b002813bc388a1a6d7019794dbfc8069c66e2",
+      "bytes": 80603
+    },
+    {
+      "path": "units\\orc\\WitchDoctor\\WitchDoctor.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "dcef2f4eafa99bcf6047130483be06a53be3e30148d38dedb65c7922ff985b70",
+      "bytes": 134108
+    },
+    {
+      "path": "Units\\Other\\AncientProtector\\AncientProtector.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "747bb6707165636c8f57aa3f3f049490234cf0731eb09e725410a16e789bda58",
+      "bytes": 283439
+    },
+    {
+      "path": "units\\Other\\DranaiAkama\\DranaiAkama.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e9defcdae5e264ccf67693136efa028e15a7957b7862fc3884865775b0215bcc",
+      "bytes": 82562
+    },
+    {
+      "path": "units\\other\\DranaiAkama\\DranaiAkama.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "71a9fcf7e5ebb233ac8c78eaa26b25aa930584e50e61ca10d51ba327541b45a3",
+      "bytes": 150188
+    },
+    {
+      "path": "units\\other\\DranaiMage\\DranaiMage.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "c0b4177e0f7c1ce634053bd4082e910db0854bbbd0b484538bbfc6beafbc5f7e",
+      "bytes": 332939
+    },
+    {
+      "path": "units\\Other\\DranaiMage\\DranaiPurple.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "1cb5787d9a1ae8c530286b485c5f08a45697314bb28aa2d001dde38af1890d58",
+      "bytes": 66680
+    },
+    {
+      "path": "Units\\Other\\enigma\\enigma.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "c7c2be0af1b60f572f05a6f4a7d936bbcff0c52d47bac44be4dd5bc65e048be6",
+      "bytes": 78364
+    },
+    {
+      "path": "units\\Other\\Proudmoore\\Proudmoore.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "24de3ccdaba0ab97ad000028345e21a9c2e7ca07b6e969895dee867fd11adbca",
+      "bytes": 80516
+    },
+    {
+      "path": "units\\other\\Proudmoore\\Proudmoore.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a379313a40ace487dac9285c4719e8f6b38c2ebcc093be12394a6653a3d1b0f8",
+      "bytes": 255744
+    },
+    {
+      "path": "units\\undead\\Abomination\\Abomination.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7b74ac4f6d4003e36e8e4bcbd6318f950283167d54811caf92b447aa5d96e22e",
+      "bytes": 164674
+    },
+    {
+      "path": "units\\undead\\Banshee\\Banshee.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "14c3d59260071f103116e9d3ad2787b5ac4bbd4f16a8dc3d64dec6c9bea29bc7",
+      "bytes": 166035
+    },
+    {
+      "path": "units\\Undead\\FrostWyrm\\FrostWyrm.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9ab49a806d639a0521166917a72cd22ccd6403176d8bdb31c7f1b64feccd9d41",
+      "bytes": 114028
+    },
+    {
+      "path": "units\\undead\\FrostWyrm\\FrostWyrm.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "aafe30dcb6243786f9a60ca3a6011d002bfe2a77a085b08be9dfa5053846840c",
+      "bytes": 106136
+    },
+    {
+      "path": "Units\\Undead\\Ghoul\\Ghoul.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "6c2d69a1526cb7eb78f4be05e8317695003fdc5a045a580c3915dbbe7ec138c4",
+      "bytes": 97616
+    },
+    {
+      "path": "units\\undead\\HeroCryptLord\\HeroCryptLord.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "43ab6e3ebd6d31b2702b7e4c0ffcd3aa663a9512af46856c61cf0c3e2a86f750",
+      "bytes": 313874
+    },
+    {
+      "path": "units\\Undead\\HeroDeathKnight\\HeroDeathknight.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0287aa6ca271bd0980b98034c0c4b7dbb1edfecaa7913b987468dd8a59c44f27",
+      "bytes": 162241
+    },
+    {
+      "path": "units\\undead\\HeroDeathKnight\\HeroDeathKnight.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "bb695118876dd4a7ba9154710e935c26ba2185255dd1fb8a3f4b08410c0d0887",
+      "bytes": 159820
+    },
+    {
+      "path": "units\\undead\\HeroLich\\HeroLich_V1.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "f658320977564357bf41eb00686c3c62d7060c3c8ace9c540d3c345ebb34724e",
+      "bytes": 213925
+    },
+    {
+      "path": "units\\undead\\KelThuzad\\KelThuzad.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "a8894ddbfc36942196da567178c647303d5ba2a5deb9c30aa98dadee01b79f84",
+      "bytes": 108317
+    },
+    {
+      "path": "units\\Undead\\ObsidianStatue\\DestroyerNew.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "cad8d286b0d49c1e337d7126a81a78fe82f45e1bfe898795dd5a7d800140596d",
+      "bytes": 89555
+    },
+    {
+      "path": "units\\undead\\ObsidianStatue\\ObsidianStatue.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "775ab58846599da141a2af2cc470b00a28860a39d716a76368334cc0121e2337",
+      "bytes": 269605
+    },
+    {
+      "path": "units\\Undead\\ObsidianStatue\\StatueGlow.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "7dea7fc8245091ae00463705d90fadc00d9469847c4b4924915c7b833225e57b",
+      "bytes": 4462
+    },
+    {
+      "path": "units\\Undead\\SkeletonMage\\SkeletonMage.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "e8336bda6f803a6da83447e07e2715cc3eb434ad43a7cc13096a206155062868",
+      "bytes": 83949
+    },
+    {
+      "path": "units\\undead\\SkeletonMage\\SkeletonMage.mdx",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "0ea565ca5ae171f5509bce06585942b4945fdc39521b8a58204b45a46d6963c1",
+      "bytes": 139903
+    },
+    {
+      "path": "units\\Undead\\SkeletonMage\\smoke_1.blp",
+      "source": "Warcraft III classic base asset mirror: WarRaft/War3.mpq",
+      "sha256": "9893bedd8b7c1c0aefa18da456d497dd792a7289aa189e9444bed2243507bf30",
+      "bytes": 5620
+    },
+    {
+      "path": "units\\undead\\Tichondrius\\Tichondrius.blp",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "490cfd63498d32e902c018dd8b170a20dbeed66347c26786f59970af56cdac1b",
+      "bytes": 155016
+    },
+    {
+      "path": "war3mapImported\\BlackDragonMissile.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "f35f4038717082331076e502f4e2bdf2a97c9e61b27f2cffbd14ce828f12db13",
+      "bytes": 10469
+    },
+    {
+      "path": "war3mapImported\\BlueMissile.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "dfad7a00e81e659e5bb6924bc073a8695f19aa5ab2c15dba12ee73af57e6e7a5",
+      "bytes": 8284
+    },
+    {
+      "path": "war3mapImported\\EredarMissile.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "da141ac9673a980bd3cfede509226c9453c54ccae2c05c5147c5f1f6359eb233",
+      "bytes": 6642
+    },
+    {
+      "path": "war3mapImported\\GnollMissile.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "451161aaaa2055a4324c6f6a0ac3ab05bba24171a1f335726bad1f635e480181",
+      "bytes": 2639
+    },
+    {
+      "path": "war3mapImported\\IceNova.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "4757cb30e658ac476927fad479504a09b5c140732ceef863561a719d530671ba",
+      "bytes": 16484
+    },
+    {
+      "path": "war3mapImported\\IcyGhost.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "62d96eb6445d4b96fa400b47141ede438c49efadeac649773209110c779a67c1",
+      "bytes": 96189
+    },
+    {
+      "path": "war3mapImported\\KnifeMissile.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "1b2a150c4ca893e498ea0007937d89135b833305ecd12540865a55aa7d3919fb",
+      "bytes": 2512
+    },
+    {
+      "path": "war3mapImported\\LinaHandAttachments.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "85b1a0118bfd8bec317fe1df3a43cdb2ac791d11e404cf01e41cd8e011edacdb",
+      "bytes": 7475
+    },
+    {
+      "path": "war3mapImported\\Phoenix_Missile_smaller.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "9134a1e98ba77c36d10350f1f1fa9373bd18a6ad2b3b6eddad724d5839f5862e",
+      "bytes": 9169
+    },
+    {
+      "path": "war3mapImported\\SoulMissile.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "c6095d85b4a9bbaecf0578606fc00d62ac316172a08aba493a2caf037508617d",
+      "bytes": 5308
+    },
+    {
+      "path": "war3mapImported\\Warlock_Projectile.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "df75707f91b0b233640374e015b4d92f10dc9518bfc2390a8bcb22a25af65c1d",
+      "bytes": 4350
+    },
+    {
+      "path": "war3mapImported\\WinterWyvernMissile.mdx",
+      "source": "Official DotA7.07 texture/model archive",
+      "sha256": "cd34c2a7f59751948d5f72a2283445756f89919f10bf55672df4f277df495d56",
+      "bytes": 1275
+    }
+  ]
+}

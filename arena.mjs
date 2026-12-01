@@ -18,14 +18,34 @@ const skillCap=(skill,level)=>{
 export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
  const initial={a:structuredClone(a),b:structuredClone(b)};
  let builds,engine,frame=0,lastFrame=0,speed=1,opponentMode='ai',activeArmorModel=armorModel,disposed=false,lastLog='',lastNotes='',effects=[],seenEvents=new Set();
+ let view3d=null,viewMode='3d',modelState='loading',modelKey='',zoom=1,sceneGeneration=0;
  const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const dialog=document.createElement('dialog');
  dialog.className='arena-dialog';dialog.setAttribute('aria-labelledby','arena-title');
- dialog.innerHTML=`<div class="arena-shell"><header class="arena-header"><div><span class="arena-eyebrow">DOTA LAB · PLAYABLE BETA</span><h2 id="arena-title">Duel Arena</h2><p>Your builds. A place to test them.</p></div><button class="arena-close" type="button" aria-label="Close Duel Arena">×</button></header><div class="arena-notice">Standalone browser simulation. All heroes can use basic attacks; a limited set of hero skills is modeled. Results cover the effects listed below.</div><div class="arena-top-controls"><div class="arena-transport"><button type="button" class="arena-primary" data-arena-action="play">Play duel</button><button type="button" data-arena-action="pause" disabled>Pause</button><button type="button" data-arena-action="reset">Reset</button><span class="arena-clock" data-arena-clock>0:00.0</span><span class="arena-status" data-arena-status>Ready</span></div><div class="arena-settings"><label>Opponent<select data-arena-opponent><option value="ai">Combat AI</option><option value="dummy">Training dummy</option></select></label><label>Speed<select data-arena-speed><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div></div><div class="arena-layout"><main class="arena-play-area"><div class="arena-hud" data-arena-hud></div><div class="arena-stage-wrap"><svg class="arena-stage" viewBox="0 0 1000 560" tabindex="0" role="application" aria-label="Duel battlefield. Click to move. Arrow keys move. Click the enemy or press A to attack. Q W E R cast supported skills. S stops movement and attacks."><defs><linearGradient id="arena-ground" x2="1" y2="1"><stop stop-color="#1c3931"/><stop offset="1" stop-color="#102c25"/></linearGradient><radialGradient id="arena-light"><stop stop-color="#597b48" stop-opacity=".32"/><stop offset="1" stop-color="#3f6344" stop-opacity="0"/></radialGradient><pattern id="arena-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#a5c595" stroke-opacity=".07"/></pattern><filter id="arena-shadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".35"/></filter></defs><rect width="1000" height="560" fill="url(#arena-ground)"/><rect width="1000" height="560" fill="url(#arena-grid)"/><ellipse cx="500" cy="280" rx="490" ry="260" fill="url(#arena-light)"/><path d="M-30 470Q245 405 500 280T1030 90" class="arena-ground-path"/><path d="M-30 490Q245 425 500 300T1030 110" fill="none" stroke="#a2b795" stroke-opacity=".08" stroke-width="2"/><ellipse cx="500" cy="280" rx="155" ry="115" class="arena-center-ring"/><path d="M500 240V320M460 280H540" stroke="#b6cba3" stroke-opacity=".13" stroke-width="2"/><g class="arena-scenery" aria-hidden="true">${[[65,62,24],[100,100,17],[153,50,21],[845,490,24],[900,455,17],[955,510,22],[55,470,16],[927,60,19],[802,68,13],[205,480,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r+5}" fill="#0e2b23"/><circle cx="${x-3}" cy="${y-4}" r="${r}" fill="#284f39"/><circle cx="${x-6}" cy="${y-8}" r="${r*.6}" fill="#365f42"/>`).join('')}</g><text x="30" y="535" class="arena-map-label">OPEN TRAINING GROUND</text><text x="970" y="535" text-anchor="end" class="arena-map-label">v7.07b1 · simplified terrain</text><g data-arena-effects></g>${SIDES.map(side=>`<g data-arena-unit="${side}" class="arena-unit arena-unit-${side}" transform="translate(${side==='a'?250:750} 280)"><circle r="56" fill="transparent" pointer-events="all"/><ellipse cy="29" rx="28" ry="10" fill="#071d17" opacity=".55"/><circle class="arena-unit-ring" r="29"/><svg x="-24" y="-24" width="48" height="48" viewBox="0 0 48 48"><defs><clipPath id="arena-portrait-${side}"><circle cx="24" cy="24" r="23"/></clipPath></defs><image data-arena-portrait="${side}" width="48" height="48" clip-path="url(#arena-portrait-${side})"/></svg><rect x="-35" y="-46" width="70" height="7" rx="3.5" fill="#071c16"/><rect data-arena-unit-hp="${side}" x="-35" y="-46" width="70" height="7" rx="3.5" fill="${side==='a'?'#d8ef8a':'#efa28c'}"/><rect x="-35" y="-36" width="70" height="3" rx="1.5" fill="#071c16"/><rect data-arena-unit-mana="${side}" x="-35" y="-36" width="70" height="3" rx="1.5" fill="#80b6dd"/><text data-arena-unit-name="${side}" y="-59" text-anchor="middle" class="arena-unit-name"></text><text data-arena-unit-state="${side}" y="50" text-anchor="middle" class="arena-unit-label"></text></g>`).join('')}<g data-arena-move-marker hidden><circle r="10" fill="none" stroke="#d8ef8a" stroke-width="2"/><path d="M-16 0H-6M6 0H16M0-16V-6M0 6V16" stroke="#d8ef8a" stroke-width="2"/></g></svg><div class="arena-result" data-arena-result hidden aria-live="polite"></div></div><div class="arena-command-bar"><div class="arena-player-label"><span class="arena-side">A</span><span>You control <strong data-arena-controlled></strong></span></div><div class="arena-command-buttons"><button type="button" data-arena-command="attack"><kbd>A</kbd> Attack</button><button type="button" data-arena-command="stop"><kbd>S</kbd> Stop</button><div class="arena-hotbar" data-arena-hotbar></div></div></div><p class="arena-instructions">Click the ground or use arrow keys to move · click the enemy to attack · Q / W / E / R for supported skills · S to stop. Tap works on mobile.</p><div class="arena-feedback" role="status" aria-live="polite" data-arena-feedback>Choose skill ranks, then press Play duel.</div></main><aside class="arena-side-panel"><div class="arena-setup-heading"><h3>Skill loadouts</h3><span>Changes reset this duel</span></div><div data-arena-skill-setup></div><button type="button" class="arena-demo" data-arena-action="demo">Load skill demo</button><button type="button" class="arena-link" data-arena-action="restore">Restore my selected builds</button><details class="arena-coverage"><summary>What this arena models</summary><div data-arena-notes></div><p>Skill coverage: ${ARENA_SKILL_HERO_IDS.map(id=>esc(heroFor(id)?.name||id)).join(', ')}. Other heroes currently have basic attacks only. Skill descriptions explain any simplified behavior.</p></details></aside></div><details class="arena-combat-log" open><summary>Combat log <span>Latest events</span></summary><ol data-arena-log aria-label="Combat events"><li>No combat yet.</li></ol></details></div>`;
+ dialog.innerHTML=`<div class="arena-shell"><header class="arena-header"><div><span class="arena-eyebrow">DOTA LAB · PLAYABLE BETA</span><h2 id="arena-title">Duel Arena <span class="arena-3d-badge">3D</span></h2><p>Your builds. A place to test them.</p></div><button class="arena-close" type="button" aria-label="Close Duel Arena">×</button></header><div class="arena-notice">3D arena with original Warcraft models used by v7.07b1. The browser combat model supports basic attacks and the listed skills; its limits are described below.</div><div class="arena-top-controls"><div class="arena-transport"><button type="button" class="arena-primary" data-arena-action="play">Play duel</button><button type="button" data-arena-action="pause" disabled>Pause</button><button type="button" data-arena-action="reset">Reset</button><span class="arena-clock" data-arena-clock>0:00.0</span><span class="arena-status" data-arena-status>Ready</span></div><div class="arena-settings"><label>Opponent<select data-arena-opponent><option value="ai">Combat AI</option><option value="dummy">Training dummy</option></select></label><label>Speed<select data-arena-speed><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div></div><div class="arena-view-controls"><label>View<select data-arena-view aria-label="Arena display mode"><option value="3d">3D arena</option><option value="2d">2D fallback</option></select></label><label>Camera<select data-arena-camera aria-label="3D camera angle"><option value="classic">Warcraft style</option><option value="top">Top-down</option></select></label><div class="arena-zoom-controls"><button type="button" data-arena-zoom="out" aria-label="Zoom out">−</button><button type="button" data-arena-zoom="reset" aria-label="Reset zoom">1×</button><button type="button" data-arena-zoom="in" aria-label="Zoom in">+</button></div><span class="arena-render-status" data-arena-render-status role="status">Loading 3D renderer and original models…</span></div><div class="arena-layout"><main class="arena-play-area"><div class="arena-hud" data-arena-hud></div><div class="arena-stage-wrap"><canvas class="arena-stage arena-3d-canvas" data-arena-canvas tabindex="0" role="application" aria-label="3D duel battlefield. Click ground to move, click the enemy to attack. Arrow keys move. A attacks, S stops, Q W E R cast supported skills." hidden></canvas><div class="arena-3d-overlay" data-arena-3d-overlay hidden></div><svg class="arena-stage" viewBox="0 0 1000 560" tabindex="0" role="application" aria-label="Duel battlefield. Click to move. Arrow keys move. Click the enemy or press A to attack. Q W E R cast supported skills. S stops movement and attacks."><defs><linearGradient id="arena-ground" x2="1" y2="1"><stop stop-color="#1c3931"/><stop offset="1" stop-color="#102c25"/></linearGradient><radialGradient id="arena-light"><stop stop-color="#597b48" stop-opacity=".32"/><stop offset="1" stop-color="#3f6344" stop-opacity="0"/></radialGradient><pattern id="arena-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#a5c595" stroke-opacity=".07"/></pattern><filter id="arena-shadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".35"/></filter></defs><rect width="1000" height="560" fill="url(#arena-ground)"/><rect width="1000" height="560" fill="url(#arena-grid)"/><ellipse cx="500" cy="280" rx="490" ry="260" fill="url(#arena-light)"/><path d="M-30 470Q245 405 500 280T1030 90" class="arena-ground-path"/><path d="M-30 490Q245 425 500 300T1030 110" fill="none" stroke="#a2b795" stroke-opacity=".08" stroke-width="2"/><ellipse cx="500" cy="280" rx="155" ry="115" class="arena-center-ring"/><path d="M500 240V320M460 280H540" stroke="#b6cba3" stroke-opacity=".13" stroke-width="2"/><g class="arena-scenery" aria-hidden="true">${[[65,62,24],[100,100,17],[153,50,21],[845,490,24],[900,455,17],[955,510,22],[55,470,16],[927,60,19],[802,68,13],[205,480,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r+5}" fill="#0e2b23"/><circle cx="${x-3}" cy="${y-4}" r="${r}" fill="#284f39"/><circle cx="${x-6}" cy="${y-8}" r="${r*.6}" fill="#365f42"/>`).join('')}</g><text x="30" y="535" class="arena-map-label">OPEN TRAINING GROUND</text><text x="970" y="535" text-anchor="end" class="arena-map-label">v7.07b1 · simplified terrain</text><g data-arena-effects></g>${SIDES.map(side=>`<g data-arena-unit="${side}" class="arena-unit arena-unit-${side}" transform="translate(${side==='a'?250:750} 280)"><circle r="56" fill="transparent" pointer-events="all"/><ellipse cy="29" rx="28" ry="10" fill="#071d17" opacity=".55"/><circle class="arena-unit-ring" r="29"/><svg x="-24" y="-24" width="48" height="48" viewBox="0 0 48 48"><defs><clipPath id="arena-portrait-${side}"><circle cx="24" cy="24" r="23"/></clipPath></defs><image data-arena-portrait="${side}" width="48" height="48" clip-path="url(#arena-portrait-${side})"/></svg><rect x="-35" y="-46" width="70" height="7" rx="3.5" fill="#071c16"/><rect data-arena-unit-hp="${side}" x="-35" y="-46" width="70" height="7" rx="3.5" fill="${side==='a'?'#d8ef8a':'#efa28c'}"/><rect x="-35" y="-36" width="70" height="3" rx="1.5" fill="#071c16"/><rect data-arena-unit-mana="${side}" x="-35" y="-36" width="70" height="3" rx="1.5" fill="#80b6dd"/><text data-arena-unit-name="${side}" y="-59" text-anchor="middle" class="arena-unit-name"></text><text data-arena-unit-state="${side}" y="50" text-anchor="middle" class="arena-unit-label"></text></g>`).join('')}<g data-arena-move-marker hidden><circle r="10" fill="none" stroke="#d8ef8a" stroke-width="2"/><path d="M-16 0H-6M6 0H16M0-16V-6M0 6V16" stroke="#d8ef8a" stroke-width="2"/></g></svg><div class="arena-result" data-arena-result hidden aria-live="polite"></div></div><div class="arena-command-bar"><div class="arena-player-label"><span class="arena-side">A</span><span>You control <strong data-arena-controlled></strong></span></div><div class="arena-command-buttons"><button type="button" data-arena-command="attack"><kbd>A</kbd> Attack</button><button type="button" data-arena-command="stop"><kbd>S</kbd> Stop</button><div class="arena-hotbar" data-arena-hotbar></div></div></div><p class="arena-instructions">Click the ground or use arrow keys to move · click the enemy to attack · Q / W / E / R for supported skills · S to stop. Tap works on mobile.</p><div class="arena-feedback" role="status" aria-live="polite" data-arena-feedback>Choose skill ranks, then press Play duel.</div></main><aside class="arena-side-panel"><div class="arena-setup-heading"><h3>Skill loadouts</h3><span>Changes reset this duel</span></div><div data-arena-skill-setup></div><button type="button" class="arena-demo" data-arena-action="demo">Load skill demo</button><button type="button" class="arena-link" data-arena-action="restore">Restore my selected builds</button><details class="arena-coverage"><summary>What this arena models</summary><div data-arena-notes></div><p>Skill coverage: ${ARENA_SKILL_HERO_IDS.map(id=>esc(heroFor(id)?.name||id)).join(', ')}. Other heroes currently have basic attacks only. Skill descriptions explain any simplified behavior.</p></details></aside></div><details class="arena-combat-log" open><summary>Combat log <span>Latest events</span></summary><ol data-arena-log aria-label="Combat events"><li>No combat yet.</li></ol></details></div>`;
  document.body.append(dialog);
  const $=s=>dialog.querySelector(s);
  const $$=s=>[...dialog.querySelectorAll(s)];
- const stage=$('.arena-stage');
+ const stage=$('svg.arena-stage'),canvas=$('[data-arena-canvas]'),worldOverlay=$('[data-arena-3d-overlay]');
+ const focusBattlefield=()=>((viewMode==='3d'&&view3d)?canvas:stage).focus({preventScroll:true});
+ function showView(){const show3d=viewMode==='3d'&&!!view3d;canvas.hidden=!show3d;worldOverlay.hidden=!show3d;stage.hidden=show3d;for(const element of [canvas,worldOverlay,stage])element.style.display=element.hidden?'none':'';$('[data-arena-camera]').disabled=!show3d;$$('[data-arena-zoom]').forEach(button=>button.disabled=!show3d);if(show3d)view3d.resize?.();}
+ function statusModels(status){
+  if(disposed)return;
+  if(status?.error){modelState='error';$('[data-arena-render-status]').textContent=status.error+' Select 2D fallback to continue.';}
+  else{const entries=Object.values(status||{}),failed=entries.filter(entry=>entry.state==='error');modelState=failed.length?'error':entries.length===2&&entries.every(entry=>entry.state==='ready')?'ready':'loading';$('[data-arena-render-status]').textContent=failed.length?'Original model unavailable: '+failed.map(entry=>entry.error).join(' · '):modelState==='ready'?'Original Warcraft models loaded':'Loading original hero models and textures…';}
+  if(engine)paint(engine.getState());
+ }
+ async function syncModels(){
+  if(!view3d||disposed)return;
+  const key=builds.a.heroId+':'+builds.b.heroId;view3d.reset();
+  if(key!==modelKey){modelKey=key;modelState='loading';$('[data-arena-render-status]').textContent='Loading original hero models and textures…';paint(engine.getState());await view3d.setBuilds(builds);}
+  if(!disposed){statusModels(view3d.getModelStatus());view3d.render(engine.getState());}
+ }
+ async function initialize3D(){
+  const generation=++sceneGeneration;
+  try{const [sceneModule,modelsModule]=await Promise.all([import('./arena-3d.mjs?v=arena3d-20261202'),import('./arena-models.mjs?v=arena3d-20261202')]);if(disposed||generation!==sceneGeneration)return;view3d=sceneModule.createArena3D({canvas,overlay:worldOverlay,reducedMotion,modelFactory:modelsModule.createArenaModel,effectFactory:modelsModule.createArenaEffect,onStatus:statusModels});showView();await syncModels();}
+  catch(error){if(disposed)return;modelState='error';$('[data-arena-render-status]').textContent='3D could not load: '+(error?.message||error)+'. Select 2D fallback to continue.';if(view3d){view3d.dispose();view3d=null;}showView();paint(engine.getState());}
+ }
  const feedback=text=>{$('[data-arena-feedback]').textContent=text;};
  function configuredBuild(source){
   const hero=heroFor(source?.heroId),level=Math.max(1,Math.min(30,Number(source?.level)||1));
@@ -45,7 +65,7 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
   effects=[];seenEvents=new Set();lastLog='';lastNotes='';
   $('[data-arena-effects]').replaceChildren();$('[data-arena-move-marker]').setAttribute('hidden','');
   engine=createArena({...builds,armorModel:activeArmorModel,opponentMode,seed:7071});
-  renderSetup();renderStatic();paint(engine.getState());
+  renderSetup();renderStatic();paint(engine.getState());if(view3d)void syncModels();
  }
  function renderSetup(){
   $('[data-arena-skill-setup]').innerHTML=SIDES.map(side=>{
@@ -65,7 +85,7 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
  function paint(snapshot){
   const running=snapshot.status==='running',finished=snapshot.status==='finished';
   $('[data-arena-action="play"]').textContent=snapshot.status==='paused'?'Resume duel':finished?'Play again':'Play duel';
-  $('[data-arena-action="play"]').disabled=running||snapshot.complete===false;
+  $('[data-arena-action="play"]').disabled=running||snapshot.complete===false||(viewMode==='3d'&&modelState!=='ready');
   $('[data-arena-action="pause"]').disabled=!running;
   $('[data-arena-status]').textContent={ready:'Ready',running:'Live',paused:'Paused',finished:'Finished'}[snapshot.status]||snapshot.status;
   $('[data-arena-status]').dataset.status=snapshot.status;
@@ -111,6 +131,7 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
    if(!reducedMotion)effect.element.setAttribute('transform',`translate(0 ${-28*(1-remaining/.8)})`);
   }
   effects=effects.filter(effect=>effect.until>seconds);
+  if(view3d&&viewMode==='3d')view3d.render(snapshot);
   const notes=[...(snapshot.notes||[])];
   if(snapshot.complete===false)feedback(notes[0]||'These loadouts contain unsupported values. Change the build or armor model before playing.');
   const notesKey=JSON.stringify(notes);if(notesKey!==lastNotes){lastNotes=notesKey;$('[data-arena-notes]').innerHTML=notes.map(note=>`<p>${esc(note)}</p>`).join('');}
@@ -129,10 +150,11 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
   if(snapshot.status==='running')frame=requestAnimationFrame(tick);else frame=0;
  }
  function play(){
+  if(viewMode==='3d'&&modelState!=='ready'){feedback('Wait for the original 3D models to load, or select 2D fallback.');return;}
   if(engine.getState().status==='finished'){engine.reset();effects=[];seenEvents.clear();$('[data-arena-effects]').replaceChildren();}
   const result=engine.start();const snapshot=engine.getState();paint(snapshot);
   if(result?.ok===false){feedback(result.reason||'This scenario cannot start.');return;}
-  if(snapshot.status==='running'){lastFrame=performance.now();if(!frame)frame=requestAnimationFrame(tick);feedback('Duel live. You control hero A.');stage.focus({preventScroll:true});}
+  if(snapshot.status==='running'){lastFrame=performance.now();if(!frame)frame=requestAnimationFrame(tick);feedback('Duel live. You control hero A.');focusBattlefield();}
  }
  function pause(message='Duel paused.'){
   if(disposed)return;engine.pause();cancelAnimationFrame(frame);frame=0;paint(engine.getState());feedback(message);
@@ -158,7 +180,9 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
  function pointer(event){
   if(event.button!==0&&event.button!==2)return;event.preventDefault();
   if(engine.getState().status!=='running'){feedback('Press Play duel before moving or attacking.');return;}
-  stage.focus({preventScroll:true});
+  focusBattlefield();
+  if(event.target.closest('[data-arena-result]'))return;
+  if(viewMode==='3d'&&view3d){const hit=view3d.pick(event.clientX,event.clientY);if(hit?.type==='attack')command({type:'attack'});else if(hit?.type==='move'){command({type:'move',x:hit.x,y:hit.y});view3d.showMoveMarker(hit.x,hit.y);}return;}
   const enemy=event.target.closest('[data-arena-unit="b"]');
   if(enemy){command({type:'attack'});return;}
   const point=stage.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
@@ -179,6 +203,7 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
  const visibility=()=>{if(document.hidden&&engine.getState().status==='running')pause('Duel paused because the page is hidden.');};
  const click=event=>{
   if(event.target.closest('.arena-close')){dialog.close();return;}
+  const zoomAction=event.target.closest('[data-arena-zoom]')?.dataset.arenaZoom;if(zoomAction){zoom=zoomAction==='reset'?1:Math.max(.75,Math.min(1.65,zoom+(zoomAction==='in'?.15:-.15)));view3d?.setZoom(zoom);$('[data-arena-zoom="reset"]').textContent=zoom.toFixed(2).replace(/0$/,'')+'×';}
   const action=event.target.closest('[data-arena-action]')?.dataset.arenaAction;
   if(action==='play')play();
   if(action==='pause')pause();
@@ -191,6 +216,8 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
   if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}
  };
  const change=event=>{
+  if(event.target.matches('[data-arena-view]')){pause('Duel paused while changing the view.');viewMode=event.target.value==='2d'?'2d':'3d';showView();paint(engine.getState());return;}
+  if(event.target.matches('[data-arena-camera]')){view3d?.setCamera(event.target.value);return;}
   if(event.target.matches('[data-arena-speed]')){speed=Number(event.target.value)||1;return;}
   if(event.target.matches('[data-arena-opponent]')){opponentMode=event.target.value==='dummy'?'dummy':'ai';engine.setOpponentMode(opponentMode);feedback(opponentMode==='dummy'?'Training dummy: the opponent stays still and does not cast.':'Combat AI: the opponent pursues, attacks and uses learned supported skills.');return;}
   if(event.target.matches('[data-arena-rank]')){
@@ -201,13 +228,13 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
   }
  };
  function destroy(){
-  if(disposed)return;disposed=true;cancelAnimationFrame(frame);engine?.pause();
+  if(disposed)return;disposed=true;sceneGeneration++;cancelAnimationFrame(frame);engine?.pause();view3d?.dispose();view3d=null;
   document.removeEventListener('keydown',keydown);document.removeEventListener('visibilitychange',visibility);
   dialog.remove();onClose();
  }
  dialog.addEventListener('click',click);dialog.addEventListener('change',change);dialog.addEventListener('close',destroy);
- stage.addEventListener('pointerdown',pointer);stage.addEventListener('contextmenu',event=>event.preventDefault());
+ $('.arena-stage-wrap').addEventListener('pointerdown',pointer);$('.arena-stage-wrap').addEventListener('contextmenu',event=>event.preventDefault());
  document.addEventListener('keydown',keydown);document.addEventListener('visibilitychange',visibility);
- rebuild(initial);dialog.showModal();
+ rebuild(initial);dialog.showModal();void initialize3D();
  return {pause,destroy};
 }

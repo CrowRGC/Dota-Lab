@@ -204,7 +204,7 @@ export function createArena({a={},b={},armorModel='modern',opponentMode='ai',see
   randomState=(Number(seed)>>>0)||7071;accumulator=0;eventId=0;
   state={status:'ready',time:0,winner:null,opponentMode:mode,fighters:{a:fighter('a'),b:fighter('b')},events:[],notes:[],complete:true};
   const notes=[
-   'Prototype 2D duel: 60 Hz simulation, instant attacks and casts, no Warcraft III pathing, projectile travel, attack points or turn rates.',
+   'Prototype duel model: 60 Hz simulation, instant attacks and casts, no Warcraft III pathing, projectile travel, attack points or turn rates.',
    'Item passive stats, independent critical rolls, evasion, HP/MP regeneration, and Witch Blade / Parasma / Orb poison are modeled. Other item procs, lifesteal, item actives, damage block, armor-reduction debuffs and auras are not simulated.',
    'Poison uses one-second ticks, shared item cooldowns and refreshed debuffs. Parasma vulnerability begins with its successful poison application. Dispels, immunity and status resistance are excluded.',
    'Regeneration uses the selected loadout totals; conditional changes to regeneration during combat are not recalculated. Buff adjustments from Build Duel are applied as constant scenario values.',
