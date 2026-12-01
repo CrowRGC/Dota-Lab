@@ -100,6 +100,26 @@ export function trackWarcraftGLResources(gl){
  return {gl:wrapped,dispose(){for(const [type,resources] of owned)for(const resource of resources){gl[types[type]]?.(resource);}for(const resources of owned.values())resources.clear();},count:()=>[...owned.values()].reduce((sum,set)=>sum+set.size,0)};
 }
 
+/** Restart native animation state while retaining programs, textures and buffers. */
+export function resetWarcraftAnimationState(viewer,sequence=0){
+ const data=viewer.rendererData;
+ data?.globalSequencesFrames?.fill(0);
+ const particles=viewer.particlesController;
+ for(const emitter of particles?.emitters||[]){
+  // Recycle particle objects into the native controller's existing CPU pool.
+  if(particles.particleStorage)for(const particle of emitter.particles||[])particles.particleStorage.push(particle);
+  if(emitter.particles)emitter.particles.length=0;
+  emitter.emission=0;emitter.squirtFrame=-1;
+ }
+ for(const emitter of viewer.ribbonsController?.emitters||[]){
+  if(emitter.creationTimes)emitter.creationTimes.length=0;
+  emitter.emission=0;
+ }
+ viewer.setSequence(sequence);
+ // Recompute the initial skeleton/material pose, including any initial burst.
+ viewer.update(0);
+}
+
 async function createNativeModel({THREE,gl,asset,side='a',effect=false}={}){
  if(!THREE||!gl)throw new Error('Warcraft models need the active 3D renderer.');
  if(!asset?.modelUrl||asset.available===false)throw new Error(`The original Warcraft model is unavailable: ${asset?.modelPath||'unknown model'}${asset?.missing?.length?' ('+asset.missing.join(', ')+')':''}`);
@@ -136,6 +156,14 @@ async function createNativeModel({THREE,gl,asset,side='a',effect=false}={}){
  let lastTime=null,action='stand',activeSequence=chooseWarcraftSequence(model,'stand'),actionStarted=0,deadStarted=null,lastFlags={attacking:false,casting:false};
  viewer.setSequence(activeSequence);viewer.update(0);
  const sequenceDuration=index=>Math.max(1,(model.Sequences[index]?.Interval?.[1]||1)-(model.Sequences[index]?.Interval?.[0]||0));
+ function reset(){
+  if(disposed)return;
+  activeSequence=effect?0:chooseWarcraftSequence(model,'stand');
+  resetWarcraftAnimationState(viewer,activeSequence);
+  lastTime=null;action='stand';actionStarted=0;deadStarted=null;lastFlags={attacking:false,casting:false};
+  group.position.set(0,0,0);group.rotation.set(0,0,0);group.scale.setScalar(presentation.scale);group.visible=true;
+ }
+
  function setAction(next,time,restart=false){
   if(action===next&&!restart)return;
   action=next;activeSequence=chooseWarcraftSequence(model,next);viewer.setSequence(activeSequence);actionStarted=time;
@@ -144,7 +172,7 @@ async function createNativeModel({THREE,gl,asset,side='a',effect=false}={}){
   if(disposed)return;
   const time=Math.max(0,Number(input.time)||0),dt=lastTime===null?0:Math.max(0,Math.min(1000,(time-lastTime)*1000));
   const rewind=lastTime!==null&&time<lastTime;
-  if(rewind){initializeViewer();lastTime=null;action='';deadStarted=null;lastFlags={attacking:false,casting:false};setAction('stand',time,true);}
+  if(rewind)reset();
   const sameTime=lastTime!==null&&time===lastTime;lastTime=time;
   if(effect){
    const age=Math.max(0,Number(input.age??time)||0),index=0;
@@ -181,7 +209,7 @@ async function createNativeModel({THREE,gl,asset,side='a',effect=false}={}){
   viewer.render(view.elements,camera.projectionMatrix.elements,{env:false,useEnvironmentMap:false});
  }
  function dispose(){if(disposed)return;disposed=true;try{viewer.destroy();}finally{resourceTracker.dispose();group.removeFromParent();}}
- return {group,update,draw,dispose,modelPath:asset.modelPath,source:asset.source,sequenceNames:model.Sequences.map(value=>value.Name),getPresentation:()=>({...presentation})};
+ return {group,update,draw,reset,dispose,modelPath:asset.modelPath,source:asset.source,sequenceNames:model.Sequences.map(value=>value.Name),getPresentation:()=>({...presentation})};
 }
 
 export async function createArenaModel({THREE,gl,heroId,side='a'}={}){

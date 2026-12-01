@@ -1,3 +1,4 @@
+import {createArenaEffectPool} from './arena-effect-pool.mjs';
 import * as THREE from './vendor/three.module.min.js';
 import {ARENA_SKILL_VFX,ARENA_ATTACK_VFX} from './arena-vfx-data.mjs';
 import {getTextureAsset} from './arena-model-data.mjs';
@@ -13,17 +14,19 @@ const colors={a:0xd9ed86,b:0xf0a28e};
 export function createArena3D({canvas,overlay,reducedMotion=false,modelFactory=null,effectFactory=null,onStatus=()=>{}}={}){
  if(!canvas||!overlay)throw new Error('The 3D arena needs a canvas and label overlay.');
  let renderer;
- try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}
+ try{renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});}
  catch(error){throw new Error('WebGL is unavailable in this browser. '+(error?.message||''));}
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+ renderer.setPixelRatio(1);
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x102720);
  scene.fog=new THREE.Fog(0x19362b,70,130);
  const camera=new THREE.OrthographicCamera(-32,32,20,-20,.1,180);
  const raycaster=new THREE.Raycaster(),ndc=new THREE.Vector2(),groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0),intersection=new THREE.Vector3();
  const geometries=new Set(),materials=new Set(),units={},pickTargets=[],visuals=[],seenEvents=new Set(),beamTextures=new Map();
+ let preparingEffects=false;
+ const effectPool=createArenaEffectPool(spec=>effectFactory({THREE,gl:renderer.getContext(),path:spec.path,side:spec.side}));
  let disposed=false,builds={},last=null,previousTime=0,mode='classic',zoom=1,sceneWidth=0,sceneHeight=0,loadGeneration=0,moveAt=-100;
  const geometry=g=>(geometries.add(g),g),material=m=>(materials.add(m),m);
  const surface=(color,options={})=>material(new THREE.MeshStandardMaterial({color,roughness:.95,metalness:0,flatShading:true,...options}));
@@ -76,6 +79,14 @@ export function createArena3D({canvas,overlay,reducedMotion=false,modelFactory=n
   rock.position.set(horizontal?(rand()-.5)*52:(i%4?27:-27),.1,horizontal?(i%4?15.3:-15.3):(rand()-.5)*26);
   rock.scale.set(.4+rand()*.7,.35+rand()*.8,.5+rand()*.7);rock.rotation.set(rand(),rand()*3,rand());rock.castShadow=true;rock.receiveShadow=true;
  }
+ const terrainBatches=[];
+ const terrainGroups=new Map();
+ for(const object of [...scene.children])if(object.isMesh){const key=object.geometry.uuid+':'+object.material.uuid;const group=terrainGroups.get(key)||[];group.push(object);terrainGroups.set(key,group);}
+ for(const objects of terrainGroups.values())if(objects.length>1){
+  const batch=new THREE.InstancedMesh(objects[0].geometry,objects[0].material,objects.length);
+  objects.forEach((object,index)=>{object.updateMatrix();batch.setMatrixAt(index,object.matrix);batch.castShadow ||= object.castShadow;batch.receiveShadow ||= object.receiveShadow;scene.remove(object);});
+  batch.instanceMatrix.needsUpdate=true;scene.add(batch);terrainBatches.push(batch);
+ }
  const moveMarker=mesh(geometry(new THREE.RingGeometry(.65,.78,40)),unlit(0xe1f69a,{transparent:true,opacity:.9,depthWrite:false}));moveMarker.rotation.x=-Math.PI/2;moveMarker.position.y=.045;moveMarker.visible=false;
 
  function makeLabel(side){
@@ -117,7 +128,7 @@ export function createArena3D({canvas,overlay,reducedMotion=false,modelFactory=n
  }
  function disposeModel(unit){if(unit.model){unit.root.remove(unit.model.group);unit.model.dispose?.();unit.model=null;}}
  async function setBuilds(next={}){
-  const generation=++loadGeneration;builds=next;reset();
+  const generation=++loadGeneration;builds=next;reset();preparingEffects=true;
   const work=SIDES.map(async side=>{
    const unit=units[side];disposeModel(unit);unit.name.textContent=next[side]?.name||next[side]?.heroId||side.toUpperCase();unit.state='loading';unit.error=null;
    if(typeof modelFactory!=='function'){unit.state='error';unit.error='No Warcraft model adapter was supplied.';return;}
@@ -130,16 +141,26 @@ export function createArena3D({canvas,overlay,reducedMotion=false,modelFactory=n
    }catch(error){if(disposed||generation!==loadGeneration)return;unit.state='error';unit.error=String(error?.message||error);}
    finally{if(!disposed&&generation===loadGeneration){onStatus(getModelStatus());if(last)draw(last,false);}}
   });
-  await Promise.all(work);return getModelStatus();
+  await Promise.all(work);
+  if(disposed||generation!==loadGeneration)return getModelStatus();
+  const warm=[];
+  for(const side of SIDES){
+   const build=next[side],projectile=ARENA_ATTACK_VFX[build?.heroId];
+   if(build?.attackType==='ranged'&&projectile?.path)warm.push({path:projectile.path,side,count:2});
+   for(const skill of build?.skills||[])if(skill.rank>0)for(const effect of ARENA_SKILL_VFX[skill.id]?.effects||[])if(effect.path)warm.push({path:effect.path,side,count:effect.repeatAlongPath?3:2});
+  }
+  if(typeof effectFactory==='function')await effectPool.prepare(warm);
+  if(!disposed&&generation===loadGeneration){preparingEffects=false;onStatus(getModelStatus());if(last)draw(last,false);}
+  return getModelStatus();
  }
- function getModelStatus(){return Object.fromEntries(SIDES.map(side=>[side,{state:units[side].state,error:units[side].error}]));}
+ function getModelStatus(){return Object.fromEntries(SIDES.map(side=>[side,{state:preparingEffects&&units[side].state==='ready'?'loading':units[side].state,error:units[side].error}]));}
  function spawnDamage(event,snapshot){
   const target=snapshot.fighters[event.target];if(!target)return;
   const text=document.createElement('span');text.className='arena-3d-floating-damage'+(event.critical?' arena-3d-critical':'');text.textContent=(event.critical?'CRIT ':'')+Math.round(event.damage);overlay.append(text);
   visuals.push({kind:'damage',text,time:event.time,duration:.85,end:world(target.x,target.y)});
  }
  function removeVisual(effect){
-  if(effect.model){scene.remove(effect.model.group);effect.model.dispose?.();}
+  if(effect.model){scene.remove(effect.model.group);effectPool.release(effect.model);}
   if(effect.mesh){scene.remove(effect.mesh);effect.mesh.geometry.dispose();geometries.delete(effect.mesh.geometry);effect.mesh.material.dispose();materials.delete(effect.mesh.material);}
   effect.text?.remove();effect.removed=true;
  }
@@ -152,14 +173,11 @@ export function createArena3D({canvas,overlay,reducedMotion=false,modelFactory=n
   const source=snapshot.fighters[event.side],target=snapshot.fighters[event.target];if(!source||!target)return;
   const attachment=definition.attachment||'target';
   const duration=attachment==='projectile'?projectileDuration(source,target,definition.travelSpeed??definition.speed,Number(definition.duration)||.5):Math.max(.15,Number(definition.duration)||1.2);
-  const effect={kind:'model',definition,side:event.side,target:event.target,time:event.time+(Number(definition.start)||0),duration,model:null,removed:false,priorAge:0,source:world(source.x,source.y),end:world(target.x,target.y)};
-  visuals.push(effect);
-  effectFactory({THREE,gl:renderer.getContext(),path:definition.path,side:event.side}).then(model=>{
-   if(disposed||effect.removed||!visuals.includes(effect)){model?.dispose?.();return;}
-   if(!model?.group?.isObject3D){model?.dispose?.();return;}
-   effect.model=model;scene.add(model.group);model.group.scale.multiplyScalar(Number(definition.scale)||1);
-   if(last)draw(last,false);
-  }).catch(()=>{effect.failed=true;});
+  const model=effectPool.acquire({path:definition.path,side:event.side});if(!model)return;
+  const effect={kind:'model',definition,side:event.side,target:event.target,time:event.time+(Number(definition.start)||0),duration,model,removed:false,priorAge:0,source:world(source.x,source.y),end:world(target.x,target.y)};
+  visuals.push(effect);scene.add(model.group);
+  // reset() restores its original scale before an instance is borrowed again.
+  model.group.scale.multiplyScalar(Number(definition.scale)||1);
  }
  function beamTexture(path){
   const descriptor=getTextureAsset(path),url=descriptor?.pngUrl||(/\.(png|jpe?g|webp)$/i.test(descriptor?.url||'')?descriptor.url:null);
@@ -305,7 +323,8 @@ export function createArena3D({canvas,overlay,reducedMotion=false,modelFactory=n
  function dispose(){
   if(disposed)return;disposed=true;loadGeneration++;observer?.disconnect();canvas.removeEventListener('webglcontextlost',contextLost);
   for(const unit of Object.values(units)){disposeModel(unit);unit.label.remove();}
-  for(const effect of visuals)removeVisual(effect);visuals.length=0;
+  for(const effect of visuals)removeVisual(effect);visuals.length=0;effectPool.dispose();
+  for(const batch of terrainBatches)batch.dispose();
   for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const texture of beamTextures.values())texture.dispose();beamTextures.clear();
   scene.clear();renderer.renderLists.dispose();renderer.dispose();renderer.forceContextLoss();
  }

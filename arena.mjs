@@ -17,7 +17,7 @@ const skillCap=(skill,level)=>{
 /** A browser-local, deliberately bounded 1v1 arena. It does not alter Build Duel. */
 export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
  const initial={a:structuredClone(a),b:structuredClone(b)};
- let builds,engine,frame=0,lastFrame=0,speed=1,opponentMode='ai',activeArmorModel=armorModel,disposed=false,lastLog='',lastNotes='',effects=[],seenEvents=new Set();
+ let builds,engine,frame=0,lastFrame=0,speed=1,opponentMode='ai',activeArmorModel=armorModel,disposed=false,lastLog='',lastNotes='',effects=[],seenEvents=new Set(),lastStep=0,lastHud=0;
  let view3d=null,viewMode='3d',modelState='loading',modelKey='',zoom=1,sceneGeneration=0;
  const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const dialog=document.createElement('dialog');
@@ -32,18 +32,18 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
  function statusModels(status){
   if(disposed)return;
   if(status?.error){modelState='error';$('[data-arena-render-status]').textContent=status.error+' Select 2D fallback to continue.';}
-  else{const entries=Object.values(status||{}),failed=entries.filter(entry=>entry.state==='error');modelState=failed.length?'error':entries.length===2&&entries.every(entry=>entry.state==='ready')?'ready':'loading';$('[data-arena-render-status]').textContent=failed.length?'Original model unavailable: '+failed.map(entry=>entry.error).join(' · '):modelState==='ready'?'Original Warcraft models loaded':'Loading original hero models and textures…';}
+  else{const entries=Object.values(status||{}),failed=entries.filter(entry=>entry.state==='error');modelState=failed.length?'error':entries.length===2&&entries.every(entry=>entry.state==='ready')?'ready':'loading';$('[data-arena-render-status]').textContent=failed.length?'Original model unavailable: '+failed.map(entry=>entry.error).join(' · '):modelState==='ready'?'Original Warcraft models loaded':'Loading heroes and attack effects…';}
   if(engine)paint(engine.getState());
  }
  async function syncModels(){
   if(!view3d||disposed)return;
-  const key=builds.a.heroId+':'+builds.b.heroId;view3d.reset();
-  if(key!==modelKey){modelKey=key;modelState='loading';$('[data-arena-render-status]').textContent='Loading original hero models and textures…';paint(engine.getState());await view3d.setBuilds(builds);}
+  const key=['a','b'].map(side=>builds[side].heroId+':'+builds[side].skills.filter(skill=>skill.rank>0).map(skill=>skill.id).join(',')).join('|');view3d.reset();
+  if(key!==modelKey){modelKey=key;modelState='loading';$('[data-arena-render-status]').textContent='Loading heroes and attack effects…';paint(engine.getState());await view3d.setBuilds(builds);}
   if(!disposed){statusModels(view3d.getModelStatus());view3d.render(engine.getState());}
  }
  async function initialize3D(){
   const generation=++sceneGeneration;
-  try{const [sceneModule,modelsModule]=await Promise.all([import('./arena-3d.mjs?v=arena3d-20261202'),import('./arena-models.mjs?v=arena3d-20261202')]);if(disposed||generation!==sceneGeneration)return;view3d=sceneModule.createArena3D({canvas,overlay:worldOverlay,reducedMotion,modelFactory:modelsModule.createArenaModel,effectFactory:modelsModule.createArenaEffect,onStatus:statusModels});showView();await syncModels();}
+  try{const [sceneModule,modelsModule]=await Promise.all([import('./arena-3d.mjs?v=arena3d-pooling-20261202'),import('./arena-models.mjs?v=arena3d-pooling-20261202')]);if(disposed||generation!==sceneGeneration)return;view3d=sceneModule.createArena3D({canvas,overlay:worldOverlay,reducedMotion,modelFactory:modelsModule.createArenaModel,effectFactory:modelsModule.createArenaEffect,onStatus:statusModels});showView();await syncModels();}
   catch(error){if(disposed)return;modelState='error';$('[data-arena-render-status]').textContent='3D could not load: '+(error?.message||error)+'. Select 2D fallback to continue.';if(view3d){view3d.dispose();view3d=null;}showView();paint(engine.getState());}
  }
  const feedback=text=>{$('[data-arena-feedback]').textContent=text;};
@@ -82,7 +82,8 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
   }
   $('[data-arena-hotbar]').innerHTML=builds.a.skills.map((skill,index)=>`<button type="button" data-arena-cast="${index}" title="${esc(skill.description)}" class="arena-skill-button"><kbd>${esc(skill.key||'QWER'[index])}</kbd><span>${esc(skill.name)}</span><small data-arena-skill-cost="${index}"></small><b data-arena-cooldown="${index}"></b></button>`).join('');
  }
- function paint(snapshot){
+ function paint(snapshot,{hud=true}={}){
+  if(!hud){if(view3d&&viewMode==='3d')view3d.render(snapshot);return;}
   const running=snapshot.status==='running',finished=snapshot.status==='finished';
   $('[data-arena-action="play"]').textContent=snapshot.status==='paused'?'Resume duel':finished?'Play again':'Play duel';
   $('[data-arena-action="play"]').disabled=running||snapshot.complete===false||(viewMode==='3d'&&modelState!=='ready');
@@ -99,11 +100,11 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
    $(`[data-arena-mana="${side}"]`).textContent=`${num(mana)} / ${num(f.maxMana)} MP`;
    $(`[data-arena-health-fill="${side}"]`).style.width=hpPercent+'%';
    $(`[data-arena-mana-fill="${side}"]`).style.width=manaPercent+'%';
-   $(`[data-arena-unit="${side}"]`).setAttribute('transform',`translate(${f.x} ${f.y})`);
+   if(viewMode!=='3d'){$(`[data-arena-unit="${side}"]`).setAttribute('transform',`translate(${f.x} ${f.y})`);
    $(`[data-arena-unit="${side}"]`).classList.toggle('arena-unit-dead',f.hp<=0);
    $(`[data-arena-unit-hp="${side}"]`).setAttribute('width',String(hpPercent*.7));
    $(`[data-arena-unit-mana="${side}"]`).setAttribute('width',String(manaPercent*.7));
-   $(`[data-arena-unit-state="${side}"]`).textContent=f.hp<=0?'DEFEATED':f.stunRemaining>0?`STUN ${f.stunRemaining.toFixed(1)}s`:f.autoAttack?'ATTACKING':'';
+   $(`[data-arena-unit-state="${side}"]`).textContent=f.hp<=0?'DEFEATED':f.stunRemaining>0?`STUN ${f.stunRemaining.toFixed(1)}s`:f.autoAttack?'ATTACKING':'';}
   }
   (snapshot.fighters.a.skills||[]).forEach((skill,index)=>{
    const button=$(`[data-arena-cast="${index}"]`);if(!button)return;
@@ -121,7 +122,7 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
    $('[data-arena-log]').innerHTML=events.length?events.slice(-12).reverse().map(e=>`<li><time>${Number(e.time||0).toFixed(1)}s</time><span>${esc(e.text||e.message||e.type)}</span></li>`).join(''):'<li>No combat yet.</li>';
    for(const event of events){
     const id=event.id??`${event.time}:${event.text||event.message}`;if(seenEvents.has(id))continue;seenEvents.add(id);
-    if(event.damage>0&&event.target&&snapshot.fighters[event.target])addEffect(event,snapshot);
+    if(viewMode!=='3d'&&event.damage>0&&event.target&&snapshot.fighters[event.target])addEffect(event,snapshot);
    }
   }
   for(const effect of effects){
@@ -145,8 +146,12 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
  }
  function tick(now){
   if(disposed)return;
-  const dt=Math.min(.1,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
-  engine.step(dt*speed);const snapshot=engine.getState();paint(snapshot);
+  const elapsed=now-lastFrame;
+  if(elapsed<1000/30){frame=requestAnimationFrame(tick);return;}
+  lastFrame=now-(elapsed%(1000/30));
+  const dt=Math.min(.1,Math.max(0,(now-lastStep)/1000));lastStep=now;
+  const snapshot=engine.step(dt*speed),hud=now-lastHud>=100||snapshot.status!=='running';
+  if(hud)lastHud=now;paint(snapshot,{hud});
   if(snapshot.status==='running')frame=requestAnimationFrame(tick);else frame=0;
  }
  function play(){
@@ -154,7 +159,7 @@ export function openArena({a,b,armorModel='modern',onClose=()=>{}}={}){
   if(engine.getState().status==='finished'){engine.reset();effects=[];seenEvents.clear();$('[data-arena-effects]').replaceChildren();}
   const result=engine.start();const snapshot=engine.getState();paint(snapshot);
   if(result?.ok===false){feedback(result.reason||'This scenario cannot start.');return;}
-  if(snapshot.status==='running'){lastFrame=performance.now();if(!frame)frame=requestAnimationFrame(tick);feedback('Duel live. You control hero A.');focusBattlefield();}
+  if(snapshot.status==='running'){lastFrame=lastStep=performance.now();lastHud=0;if(!frame)frame=requestAnimationFrame(tick);feedback('Duel live. You control hero A.');focusBattlefield();}
  }
  function pause(message='Duel paused.'){
   if(disposed)return;engine.pause();cancelAnimationFrame(frame);frame=0;paint(engine.getState());feedback(message);

@@ -1,4 +1,4 @@
-import {openArena} from './arena.mjs?v=arena3d-20261202';
+import {openArena} from './arena.mjs?v=arena3d-pooling-20261202';
 import {heroAttributeBadge} from './hero-attributes.mjs?v=primary-attributes-20261201';
 import {normalizeHeroBuffs} from './hero-combat.mjs';
 import {renderHeroMatchup} from './hero-duel-view.mjs';
